@@ -10,7 +10,19 @@ Les parties sont courtes, accessibles et rejouables. La prise en main doit être
 
 ## Les premiers jeux
 
-### Daily Impossible
+### Daily Escape — premier jeu envisagé
+
+Depuis le 16 décembre 2026, la priorité expérimentale est Daily Escape : un jeu
+de réflexion de profil où le joueur prépare l’environnement puis observe un
+personnage autonome rejoindre le drapeau. Le prototype de trois niveaux valide
+le plaisir, la lisibilité et l’ergonomie portrait avant toute décision de système
+quotidien. Voir le [périmètre du prototype](daily-escape-prototype.md).
+
+### Daily Impossible — en pause
+
+Les travaux existants sont conservés ; la priorité de développement passe au
+prototype Daily Escape. Les règles déjà retenues restent documentées sans être
+étendues dans cette mission.
 
 Daily Impossible est un jeu de plateforme 2D rétro. Il met à l'épreuve la précision et le sens du rythme à travers un défi quotidien que l'on peut retenter pour progresser.
 

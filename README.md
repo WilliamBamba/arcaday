@@ -1,4 +1,20 @@
-# Arcaday — Daily Impossible
+# Arcaday — Daily Escape / Daily Impossible
+
+**Daily Escape** est le prototype expérimental prioritaire depuis le 16 décembre
+2026. Ouvrir **`/escape.html`** : préparer le parcours avec une caisse, un pont et
+un trampoline, puis lancer PLAY. Trois niveaux libres d’accès, interactions par
+glissement ou deux appuis, simulation déterministe et reprise de la disposition
+après échec. Aucun compte ni backend.
+
+Voir le [guide Daily Escape](docs/daily-escape-prototype.md) pour les règles,
+l’architecture, les vérifications et les limites. Le build contient les deux pages ;
+Escape utilise TypeScript/DOM/SVG et ne charge pas Phaser. Les dépendances et la
+procédure de prévisualisation restent les mêmes.
+
+**Daily Impossible est en pause.** Son prototype et ses travaux sont préservés,
+et restent accessibles à la racine `/`. Les sections suivantes décrivent ce jeu.
+
+## Daily Impossible — prototype conservé
 
 Premier parcours de plateforme 2D sous la marque NUSINI. Web statique,
 portrait, TypeScript strict, Vite, Phaser 3 et Arcade Physics. Le gameplay prime

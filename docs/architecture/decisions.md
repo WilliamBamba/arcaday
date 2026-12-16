@@ -168,6 +168,16 @@ Registre initial établi le **8 novembre 2026** à partir d’[AGENTS.md](../../
 - **Justification** : disposer d’un cadre cohérent avant la bêta et le système quotidien.
 - **Conséquences** : résultat quotidien définitif, suspension/reprise/abandon, persistance et classement morts puis temps sont décidés mais non implémentés. Rejouer reste provisoire. Wall Slide/Jump, éditeur et Perfect Run sont reportés ; double saut et dash non retenus. Taux de réussite inférieur à 25 % à calibrer, pas une mesure acquise.
 
+## ADR-019 — Daily Escape isolé, déterministe et entièrement visible
+
+- **Date** : 2026-12-16.
+- **Statut** : priorité et périmètre explicitement demandés ; choix techniques implémentés pour le prototype, validation humaine iPhone à effectuer.
+- **Contexte** : Daily Impossible passe en pause. Évaluer un nouveau premier jeu de réflexion où l’environnement est préparé avant une simulation autonome, avec trois niveaux et sans systèmes quotidiens.
+- **Décision** : ajouter `/escape.html` et `src/escape/` sur une branche dédiée issue du dernier travail conservé, sans fusion. Garder la page racine et toutes les sources Daily Impossible intactes. Réutiliser TypeScript/Vite, Vitest/Playwright et la prévisualisation existante ; rendu SVG et DOM sans dépendance supplémentaire ni chargement de Phaser pour Escape.
+- **Justification** : un petit parcours entièrement visible et une simulation pure à pas fixe répondent aux besoins de lisibilité, déterminisme et faible poids. Une grille de placement, des Pointer Events et une alternative par deux appuis limitent la précision demandée au doigt. Aucun besoin de caméra, moteur physique complexe ou architecture générale de futurs jeux.
+- **Conséquences** : trois niveaux manuscrits, inventaire limité, placement transactionnel (ne pas retirer un support occupé), trace autonome à 60 Hz calculée au lancement, animation indépendante de la fréquence d’écran. Configuration et compteurs conservés par niveau pendant la session ; rechargement = remise à zéro. Navigation/édition bloquées pendant le parcours. Tests Chromium et WebKit possibles, sans assimiler WebKit Linux à une validation sur appareil iPhone. Guide dans [Daily Escape](../daily-escape-prototype.md).
+- **Périmètre** : aucun backend, compte, génération, classement, série, monétisation, mécanique avancée ni changement d’infrastructure. La prévisualisation utilise l’autorisation permanente ADR-015. Aucune fusion n’est autorisée. ADR-010 à ADR-018 restent l’historique de Daily Impossible ; les règles de caméra et commandes de ce jeu ne s’appliquent pas à Escape.
+
 ## Orientations et choix encore à confirmer
 
 - Architecture au-delà du prototype statique, hébergement public et distribution iOS/Android.
