@@ -29,6 +29,10 @@ des tests automatiques.
   disponible ou destination suggérée. Dépôt invalide/interruption = retour à la
   position précédente, sans consommation de stock/action. Les placements inutiles
   mais physiques sont autorisés (pont au sol, drapeau bloqué…).
+- Correction issue du contrôle de publication : conserver le nœud saisi au début
+  du geste et annuler le comportement natif de `touchstart` sur les objets évite
+  que le navigateur absorbe le premier appui sur PLAY juste après un glissement.
+  Un scénario tactile natif sans attente entre dépôt et PLAY couvre ce cas.
 - Inventaire compact groupé par type, exemplaires identifiés et comptés séparément,
   récupération par glissement vers l’inventaire ou sélection + Ranger. Caisses
   récupérables elles aussi ; cela simplifie parfois les anciens niveaux. Supports
@@ -53,8 +57,8 @@ des tests automatiques.
   le jeu ni générateur de niveaux. Choix et justification dans ADR-020 et le
   [guide du prototype](daily-escape-prototype.md).
 - WebKit Linux utilise les dépendances et le lanceur temporaires de la mission
-  précédente, sans installation système. Le test de glissement tactile natif CDP
-  reste réservé à Chromium ; WebKit teste les Pointer Events et boutons tactiles.
+  précédente, sans installation système. Les deux tests tactiles natifs CDP
+  restent réservés à Chromium ; WebKit teste les Pointer Events et boutons tactiles.
 - **2–3 minutes de résolution reste une cible humaine**, pas une mesure obtenue.
   L’unicité ne prouve ni plaisir ni difficulté. Confirmer gestes et défi sur iPhone.
 

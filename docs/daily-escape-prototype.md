@@ -17,6 +17,9 @@ Les quatre niveaux sont librement accessibles hors simulation.
    le dépôt. Les zones de saisie invisibles mesurent au moins 44 px ; le terrain
    garde sa taille pendant le geste. Seul l’objet manipulé est prévisualisé, sans cases possibles,
    destinations utiles, indication de validité anticipée ni solution affichée.
+   Le nœud touché est conservé au début du geste ; le comportement natif de
+   `touchstart` est annulé sur les objets pour que PLAY réponde dès le premier
+   appui après un glissement, sans délai artificiel.
 3. **PLAY** lance le personnage autonome. Édition, inventaire et navigation sont
    verrouillés pendant la simulation. Une page masquée met l’animation en pause.
 4. **MODIFIER** retrouve exactement la disposition préparée après victoire/échec.

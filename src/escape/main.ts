@@ -98,7 +98,12 @@ function loadLevel(i: number) {
 function select(id: string) {
   const item = session().items.find(i => i.id === id);
   if (mode !== 'edit' || !item) return;
-  selected = id; refresh(); say(`${names[item.kind]} · ${descriptions[item.kind]}`);
+  // Keep the touched DOM node alive until the browser has started the gesture.
+  // Replacing it on pointerdown can suppress the click from the next quick tap.
+  selected = id;
+  el('objects').querySelectorAll<HTMLElement>('[data-item]').forEach(node => node.classList.toggle('selected', node.dataset.item === id));
+  el<HTMLButtonElement>('return').disabled = !item.position;
+  say(`${names[item.kind]} · ${descriptions[item.kind]}`);
 }
 function commit(items: Item[]) {
   if (JSON.stringify(items) === JSON.stringify(session().items)) return;
@@ -236,6 +241,11 @@ function cancelPointer() {
   if (p && root.hasPointerCapture(p.id)) root.releasePointerCapture(p.id);
 }
 root.addEventListener('pointercancel', cancelPointer);
+// These are game gestures. Suppress the browser's post-drag tap suppression,
+// while leaving normal buttons and navigation to their native click behavior.
+root.addEventListener('touchstart', event => {
+  if ((event.target as Element).closest('[data-item], [data-stock]') && mode === 'edit') event.preventDefault();
+}, { passive: false });
 root.addEventListener('lostpointercapture', cancelPointer);
 window.addEventListener('blur', cancelPointer);
 window.addEventListener('resize', () => { cancelPointer(); renderObjects(); });

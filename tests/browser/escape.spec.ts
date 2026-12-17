@@ -178,6 +178,21 @@ test('native single-finger inventory drags, invalid drop, recovery and repositio
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
 
+test('PLAY accepts the first native tap immediately after a drag', async ({ page, context, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Native touch drag uses CDP.');
+  const client = await context.newCDPSession(page);
+  const from = await center(page, 'crate'), to = await destination(page, 'crate', 1, 4);
+  const play = (await page.locator('#play').boundingBox())!;
+  await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ ...from, id: 1 }] });
+  for (let n = 1; n <= 10; n++) await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: from.x + (to.x - from.x) * n / 10, y: from.y + (to.y - from.y) * n / 10, id: 1 }] });
+  await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  // No timeout or intermediate assertions: catch browsers swallowing this tap.
+  await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: play.x + play.width / 2, y: play.y + play.height / 2, id: 1 }] });
+  await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await mode(page, 'won');
+  await expect(page.locator('#attempts')).toHaveText('1');
+});
+
 test('four levels, inventory and PLAY remain visible on small portrait screens', async ({ page }) => {
   for (const viewport of [{ width: 320, height: 568 }, { width: 375, height: 667 }, { width: 390, height: 844 }, { width: 430, height: 932 }]) {
     await page.setViewportSize(viewport);
