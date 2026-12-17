@@ -1,72 +1,77 @@
 # Arcaday — mémoire du projet
 
-État consolidé le **16 décembre 2026 (UTC)** pour le prototype Daily Escape.
+État consolidé le **17 décembre 2026 (UTC)** pour la deuxième itération Daily Escape.
 Commencer par la section 0, puis vérifier Git, la PR et `release.json`.
 **Vérifié** désigne les observations des outils ; **rapporté** les confirmations
 utilisateur. La validation humaine du plaisir et du confort iPhone reste distincte
 des tests automatiques.
 
-## 0. Priorité actuelle — Daily Escape
+## 0. Priorité actuelle — Daily Escape, itération 2
 
-### Mission et état fonctionnel
+### Validation produit et livraison
 
-- **Daily Impossible est en pause**, sur demande utilisateur du 16 décembre.
-  Daily Escape devient le nouveau premier jeu **envisagé**, à évaluer avant tout
-  système quotidien. Aucun travail Daily Impossible n’est supprimé ni fusionné.
-- Branche dédiée `codex/daily-escape-prototype`, issue de `d48127a48121c1567097dd0d05aa41598d23323b`
-  (branche `feat/daily-impossible-level-design`, PR #10 encore ouverte lors du contrôle).
-  Ce point de départ conserve les travaux existants sans merge. La future revue du
-  prototype cible cette branche de base afin de montrer uniquement les ajouts Escape.
-- Page `/escape.html`, trois niveaux accessibles librement, portrait sans caméra,
-  niveau entièrement visible, caisse à déplacer, pont de deux cases et trampoline.
-  Le troisième niveau demande de poser le trampoline sur le pont et de dégager
-  la réception. Le départ et le drapeau ne peuvent pas être occupés par les objets.
-- Préparation par glissement à un doigt ou sélection puis appui sur une zone valide.
-  Inventaire en bas, PLAY, essais/actions, annulation et retour à l’inventaire.
-  Simulation sans intervention, victoire/échec explicite, configuration conservée.
-  Navigation entre niveaux conserve dispositions et compteurs pendant la session.
-- Sources isolées dans `src/escape/`, DOM/SVG et simulation pure à pas fixe 60 Hz,
-  sprites originaux en code. Vite produit deux pages, sans nouvelle dépendance.
-  Escape charge environ 10 ko gzip de JavaScript/CSS, sans Phaser.
-- La racine `/` sert toujours Daily Impossible. Ses sources, données, commandes,
-  index HTML et tests existants sont inchangés par cette mission.
+- **Rapporté par l’utilisateur le 17 décembre :** le premier prototype a été testé
+  sur iPhone réel. Concept validé : règles intuitives, simulation satisfaisante,
+  envie de recommencer et de découvrir le niveau du lendemain. Manipulation et
+  difficulté doivent être améliorées. La nouvelle itération attend son essai iPhone.
+- **Daily Impossible reste en pause.** Son implémentation, ses niveaux et ses tests
+  restent intacts. Aucun merge, backend, classement, compte, quotidien ou 3D ajouté.
+- Branche `codex/daily-escape-prototype`, poursuite explicite de la **PR #11**, ouverte
+  en brouillon contre `feat/daily-impossible-level-design`. Base historique `d48127a`,
+  premier prototype `cbbd77b3d3e1070dbbc92e02b2026ae8df934eb8`. PR #10 et ses travaux
+  conservés. Ne fusionner aucune PR sans instruction humaine explicite.
+- Page `/escape.html`, quatre niveaux libres d’accès. Les trois premiers gardent
+  leurs géométries. Le quatrième dispose de deux caisses, deux ponts et deux
+  trampolines : appuis à construire, deux fosses, plafond bas, deux trajectoires
+  de saut à préparer. Aucun nouveau type d’objet ni changement des paramètres de saut.
+- Glisser-déposer direct, grille invisible, point de saisie conservé, zones de
+  saisie d’au moins 44 px et terrain stable pendant le geste. Aucune case
+  disponible ou destination suggérée. Dépôt invalide/interruption = retour à la
+  position précédente, sans consommation de stock/action. Les placements inutiles
+  mais physiques sont autorisés (pont au sol, drapeau bloqué…).
+- Inventaire compact groupé par type, exemplaires identifiés et comptés séparément,
+  récupération par glissement vers l’inventaire ou sélection + Ranger. Caisses
+  récupérables elles aussi ; cela simplifie parfois les anciens niveaux. Supports
+  occupés protégés, Annuler et réinitialisation conservés. Deux appuis sur des
+  destinations suggérées retirés ; déplacement complet au clavier non implémenté.
+- Personnage autonome, PLAY manuel, aucune édition pendant la simulation ; victoire
+  au drapeau, MODIFIER conserve le plan après échec. Configurations et compteurs par
+  niveau conservés pendant la session seulement ; rechargement = remise à zéro.
 
 ### Vérifications et limites
 
-- TypeScript, 28 tests unitaires (12 Escape + 16 historiques) et build réussis.
-- Chromium : trois victoires par préparation tactile, échecs explicables,
-  déplacement natif avec un doigt, inventaire et configuration, interruptions,
-  formats 320 × 568, 375 × 667, 390 × 844 et 430 × 932. Les 19 tests historiques
-  Daily Impossible passent aussi, dont les parcours sans mort en ~27 s.
-- WebKit Linux : 11 scénarios Escape réussis ; un scénario de glissement tactile
-  natif CDP est exclu de WebKit et testé sous Chromium. Taps tactiles et glissement
-  Pointer Events sont couverts sur les deux moteurs. Des bibliothèques WebKit et
-  un lanceur adaptés au serveur ont été préparés uniquement dans `/tmp`, sans
-  installation système ni changement du service. Le lanceur officiel remplaçait
-  `LD_LIBRARY_PATH`, d’où ce lanceur local de test.
-- Captures portrait examinées ; aucune validation sur iPhone physique revendiquée.
-  Le plaisir, la compréhension spontanée et la difficulté humaine restent à évaluer.
-  Pas de son ni persistance après rechargement. Pas de backend, comptes, classement,
-  génération, séries, monétisation, 3D, distribution native ou PWA installable.
-- Guide complet : [Daily Escape — prototype](daily-escape-prototype.md).
-  Architecture : ADR-019. La vision et le README identifient la nouvelle priorité.
+- Types, tests unitaires et build ; suite Chromium avec les 19 scénarios historiques
+  Daily Impossible et les tests Escape : quatre victoires, stocks, déplacements,
+  dépôts invalides, retour à l’origine, récupération, interruptions, reprise et
+  portrait 320 × 568 à 430 × 932. Résultats finaux et SHA exact dans la PR #11.
+- Audit exhaustif reproductible dans `tests/escape-audit.test.ts` : **2 235 états
+  d’appuis, 102 960 simulations, une seule configuration gagnante** pour le niveau 4,
+  indépendamment de l’ordre d’assemblage et des identifiants des copies identiques.
+  L’inventaire partiellement utilisé est inclus ; les six objets sont nécessaires.
+  La preuve est limitée à la grille et aux règles implémentées, pas à une physique future.
+- L’audit est uniquement dans les tests, absent du build. Ni solveur d’aide dans
+  le jeu ni générateur de niveaux. Choix et justification dans ADR-020 et le
+  [guide du prototype](daily-escape-prototype.md).
+- WebKit Linux utilise les dépendances et le lanceur temporaires de la mission
+  précédente, sans installation système. Le test de glissement tactile natif CDP
+  reste réservé à Chromium ; WebKit teste les Pointer Events et boutons tactiles.
+- **2–3 minutes de résolution reste une cible humaine**, pas une mesure obtenue.
+  L’unicité ne prouve ni plaisir ni difficulté. Confirmer gestes et défi sur iPhone.
 
 ### Publication et prochaine action
 
-- Prévisualisation privée existante :
-  `https://openclaw-ubuntu2.tail9183ca.ts.net:8443/escape.html` (Tailscale requis).
-- Publication du commit de cette mission selon `ops/README.md` : archive isolée,
-  `npm ci`, types/tests/build, tests navigateur, ancienne release conservée,
-  bascule atomique puis vérification HTTPS et ressources. Aucune fusion ni
-  modification de service/réseau/permissions ne fait partie de la mission.
-- Dernière révision servie vérifiée **avant cette publication** :
-  `d48127a48121c1567097dd0d05aa41598d23323b`. Pour la révision effectivement livrée,
-  lire `/release.json` et le compte rendu de la PR ; ne pas la déduire du HEAD
-  documentaire. Aucun commit supplémentaire de simple horodatage n’est nécessaire.
-- **Prochaine action produit : essai iPhone des trois niveaux**, puis recueillir
-  compréhension des règles, confort des deux gestes et satisfaction de la simulation.
-  Ajuster le level design uniquement à partir de ces observations. Daily Impossible
-  reste en pause ; aucune intégration ou fusion sans demande humaine explicite.
+- Prévisualisation : `https://openclaw-ubuntu2.tail9183ca.ts.net:8443/escape.html`
+  (Tailscale requis). `/` conserve Daily Impossible.
+- Suivre `ops/README.md` : commit exact, archive isolée, installation verrouillée,
+  types/unitaires/navigateur/build, ancienne release conservée, vérifications HTTPS
+  et navigateur, restauration si échec. Aucun service ni réseau modifié.
+- Dernière révision vérifiée avant cette itération :
+  `cbbd77b3d3e1070dbbc92e02b2026ae8df934eb8`. Pour la nouvelle révision effectivement
+  servie, lire `/release.json` et le rapport de la PR #11. Ne pas déduire le SHA
+  déployé d’un HEAD documentaire ni créer de commit d’horodatage.
+- **Prochaine action : essai iPhone de l’itération 2**, particulièrement la saisie,
+  récupération et précision sans guides, puis mesurer résolution et ressenti du
+  niveau 4. Ajuster selon ces observations, sans fusion ou système quotidien anticipé.
 
 Les sections suivantes conservent le contexte et l’historique Daily Impossible.
 La priorité et l’état courant ci-dessus remplacent son ancienne feuille de route.
@@ -162,8 +167,8 @@ Ni persistance intersession ni chronométrage produit ne sont livrés.
 
 ## 7. Roadmap
 
-1. Évaluer Daily Escape sur iPhone : règles, manipulation, boucle d’essai, plaisir.
-2. Ajuster les trois expériences selon les retours, puis décider de la suite produit.
+1. Évaluer l’itération 2 Daily Escape sur iPhone : placement libre, inventaire et difficulté du niveau 4.
+2. Ajuster les quatre expériences selon les retours, puis décider de la suite produit.
 3. Les travaux Daily Impossible restent disponibles, mais en pause. Leur validation
    finale Traverse 01 et les évolutions futures ne sont pas la prochaine mission.
 4. Aucun système quotidien, backend, classement ou distribution native à anticiper
@@ -182,6 +187,7 @@ Ni persistance intersession ni chronométrage produit ne sont livrés.
 
 | Date | Résultat |
 | --- | --- |
+| 2026-12-17 | Concept initial validé sur iPhone selon l’utilisateur ; placement libre, inventaire multiple et quatrième niveau avec unicité vérifiée dans l’itération 2 |
 | 2026-12-16 | Daily Impossible en pause ; prototype Daily Escape isolé, trois niveaux et simulation déterministe, validation Chromium/WebKit, essai iPhone à effectuer |
 | 2026-11-24 | Boucle phase 16 validée iPhone, corrections ergonomiques et autorisation permanente de publication privée |
 | 2026-11-25 | Fusion #9 vérifiée à 3484110 ; architecture déclarative, caméra et premier parcours de phase 17 préparés sur nouvelle branche |

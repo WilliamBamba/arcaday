@@ -2,8 +2,8 @@
 
 **Daily Escape** est le prototype expérimental prioritaire depuis le 16 décembre
 2026. Ouvrir **`/escape.html`** : préparer le parcours avec une caisse, un pont et
-un trampoline, puis lancer PLAY. Trois niveaux libres d’accès, interactions par
-glissement ou deux appuis, simulation déterministe et reprise de la disposition
+un trampoline, puis lancer PLAY. Quatre niveaux libres d’accès, placement par
+glissement sans destinations suggérées, inventaire multiple, simulation déterministe et reprise de la disposition
 après échec. Aucun compte ni backend.
 
 Voir le [guide Daily Escape](docs/daily-escape-prototype.md) pour les règles,

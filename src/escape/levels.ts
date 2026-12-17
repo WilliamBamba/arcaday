@@ -1,8 +1,10 @@
 export type Kind = 'crate' | 'bridge' | 'spring';
 export interface Position { col: number; row: number }
-export interface Item { id: Kind; kind: Kind; position: Position | null }
+export interface Item { id: string; kind: Kind; position: Position | null }
 export interface Platform { x: number; y: number; w: number; h: number }
 export interface EscapeLevel {
+  columns?: number;
+  rows?: number;
   name: string;
   subtitle: string;
   hint: string;
@@ -43,8 +45,27 @@ export const levels: EscapeLevel[] = [
       { id: 'bridge', kind: 'bridge', position: null }, { id: 'spring', kind: 'spring', position: null },
     ],
   },
+  {
+    name: 'Les appuis du vertige', subtitle: '04 / LE DÉFI',
+    hint: 'Six objets. Deux fosses. À vous de construire le chemin jusqu’au sommet.',
+    columns: 10, rows: 11,
+    start: { x: 0.5, y: 9 }, flag: { x: 9.5, y: 5 },
+    platforms: [
+      { x: 0, y: 9, w: 3, h: 2 }, { x: 5, y: 8, w: 1, h: 3 },
+      { x: 8, y: 8, w: 1, h: 3 }, { x: 9, y: 5, w: 1, h: 6 },
+      { x: 6, y: 4, w: 1, h: 2 },
+    ],
+    items: [
+      { id: 'crate-1', kind: 'crate', position: null }, { id: 'crate-2', kind: 'crate', position: null },
+      { id: 'bridge-1', kind: 'bridge', position: null }, { id: 'bridge-2', kind: 'bridge', position: null },
+      { id: 'spring-1', kind: 'spring', position: null }, { id: 'spring-2', kind: 'spring', position: null },
+    ],
+  },
 ];
 
 export const copyItems = (items: Item[]): Item[] => items.map(item => ({
   ...item, position: item.position ? { ...item.position } : null,
 }));
+
+export const columnsOf = (level: EscapeLevel) => level.columns ?? 8;
+export const rowsOf = (level: EscapeLevel) => level.rows ?? 9;
