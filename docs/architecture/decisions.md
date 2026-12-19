@@ -168,6 +168,37 @@ Registre initial établi le **8 novembre 2026** à partir d’[AGENTS.md](../../
 - **Justification** : disposer d’un cadre cohérent avant la bêta et le système quotidien.
 - **Conséquences** : résultat quotidien définitif, suspension/reprise/abandon, persistance et classement morts puis temps sont décidés mais non implémentés. Rejouer reste provisoire. Wall Slide/Jump, éditeur et Perfect Run sont reportés ; double saut et dash non retenus. Taux de réussite inférieur à 25 % à calibrer, pas une mesure acquise.
 
+## ADR-019 — Daily Escape isolé, déterministe et entièrement visible
+
+- **Date** : 2026-12-16.
+- **Statut** : priorité et périmètre explicitement demandés ; choix techniques implémentés pour le premier prototype ; concept validé sur iPhone selon l’utilisateur le 2026-12-17. Placement et inventaire remplacés par ADR-020.
+- **Contexte** : Daily Impossible passe en pause. Évaluer un nouveau premier jeu de réflexion où l’environnement est préparé avant une simulation autonome, avec trois niveaux et sans systèmes quotidiens.
+- **Décision** : ajouter `/escape.html` et `src/escape/` sur une branche dédiée issue du dernier travail conservé, sans fusion. Garder la page racine et toutes les sources Daily Impossible intactes. Réutiliser TypeScript/Vite, Vitest/Playwright et la prévisualisation existante ; rendu SVG et DOM sans dépendance supplémentaire ni chargement de Phaser pour Escape.
+- **Justification** : un petit parcours entièrement visible et une simulation pure à pas fixe répondent aux besoins de lisibilité, déterminisme et faible poids. Une grille de placement, des Pointer Events et une alternative par deux appuis limitent la précision demandée au doigt. Aucun besoin de caméra, moteur physique complexe ou architecture générale de futurs jeux.
+- **Conséquences** : trois niveaux manuscrits, inventaire limité, placement transactionnel (ne pas retirer un support occupé), trace autonome à 60 Hz calculée au lancement, animation indépendante de la fréquence d’écran. Configuration et compteurs conservés par niveau pendant la session ; rechargement = remise à zéro. Navigation/édition bloquées pendant le parcours. Tests Chromium et WebKit possibles, sans assimiler WebKit Linux à une validation sur appareil iPhone. Guide dans [Daily Escape](../daily-escape-prototype.md).
+- **Périmètre** : aucun backend, compte, génération, classement, série, monétisation, mécanique avancée ni changement d’infrastructure. La prévisualisation utilise l’autorisation permanente ADR-015. Aucune fusion n’est autorisée. ADR-010 à ADR-018 restent l’historique de Daily Impossible ; les règles de caméra et commandes de ce jeu ne s’appliquent pas à Escape.
+
+## ADR-020 — Placement libre, exemplaires multiples et défi à solution vérifiée
+
+- **Date** : 2026-12-17.
+- **Statut** : implémentée ; niveau 4 et difficulté ensuite validés sur iPhone par l’utilisateur. Ergonomie remplacée par ADR-021, règles et niveaux conservés.
+- **Contexte** : les destinations suggérées facilitent excessivement les premiers niveaux ; l’utilisateur veut manipuler librement les objets et évaluer un véritable défi avec au moins six exemplaires.
+- **Décision** : supprimer les cibles de placement et conserver une grille invisible avec aimantement. Pointer Events avec capture et conservation du point de saisie ; refus transactionnel avec retour à l’origine. Séparer identifiant d’instance et type, grouper le stock par type, autoriser la récupération de chaque objet y compris les caisses. Aucun indice de destination utile ; un placement physique peut être perdant.
+- **Justification** : garder un modèle déterministe simple, lisible et manipulable au doigt sans inventaire occupant plusieurs rangées. Caisses, ponts et trampolines suffisent au défi ; pas de nouvelle mécanique générale.
+- **Conséquences** : les ponts acceptent terrain plat, ancrages dans les murs et caisses comme appuis. Une jonction de deux ponts sans appui ne constitue pas un ancrage. Le départ est occupé, mais bloquer le drapeau est permis. Les supports occupés ne peuvent pas être retirés. Les trois anciennes géométries sont préservées, la récupération des caisses peut en simplifier la résolution.
+- **Niveau 4** : terrain fini 10 × 11 cases, visible en portrait, deux caisses/deux ponts/deux trampolines, appuis à différentes hauteurs et plafond bas. Un test hors jeu énumère 2 235 états d’appuis et 102 960 simulations ; une configuration gagnante, copies identiques interchangeables et inventaires incomplets inclus. Les dépendances d’appui sont acycliques ; les trampolines ne portant rien, leur placement en dernier suffit à couvrir les configurations. Aucun générateur ni solveur embarqué.
+- **Limites** : preuve liée à la grille, aux règles et aux paramètres actuels. Objectif humain 2–3 minutes non mesuré, nouvelle ergonomie à tester sur iPhone. Placement par deux appuis suggérés d’ADR-019 retiré ; manipulation complète au clavier hors de cette itération. Aucun changement de backend, infrastructure, déploiement ou fusion ; autorisation privée ADR-015 conservée.
+
+## ADR-021 — Deux gestes de placement sans modification du gameplay
+
+- **Date** : 2026-12-19.
+- **Statut** : demandé et implémenté ; confort des nouveaux gestes à confirmer sur iPhone.
+- **Contexte** : niveau 4 et difficulté validés sur appareil réel, mais glisser-déposer inconfortable. Niveaux, solutions, règles et simulation explicitement gelés pour cette itération.
+- **Décision** : aperçu SVG dans une couche couvrant l’écran, créé une fois par glissement et déplacé directement en coordonnées continues. Aucun arrondi pendant le mouvement ; grille invisible appliquée au relâchement. Point de saisie conservé, sans décalage ajouté. Retour de 160 ms après refus, interrompable et désactivé si réduction des animations.
+- **Deux touchers** : sélection d’un exemplaire puis toucher du terrain pour positionner son centre. Retoucher la sélection annule ; un seuil de 7 px CSS distingue glissement et toucher sans délai de maintien. Un appui sur un autre objet pendant une sélection est une tentative de placement, permettant d’utiliser les appuis. Aucun indice de destination, mode, confirmation ou validation différente.
+- **Justification** : supprimer les sauts de case et offrir une alternative qui ne masque pas la destination avec le doigt, en conservant le modèle de placement transactionnel existant. Pas de dépendance ni système gestuel général.
+- **Conséquences** : remplace les interactions d’ADR-020 seulement. Tests des deux méthodes, du suivi sous la taille d’une case, du stock, des refus, interruptions, quatre solutions et audit d’unicité conservé. La preuve reste liée aux mêmes règles discrètes. Pas de modification de Daily Impossible ou de l’infrastructure.
+
 ## Orientations et choix encore à confirmer
 
 - Architecture au-delà du prototype statique, hébergement public et distribution iOS/Android.
