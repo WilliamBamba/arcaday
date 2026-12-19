@@ -15,9 +15,10 @@ Les parties sont courtes, accessibles et rejouables. La prise en main doit être
 Depuis le 16 décembre 2026, la priorité expérimentale est Daily Escape : un jeu
 de réflexion de profil où le joueur prépare l’environnement puis observe un
 personnage autonome rejoindre le drapeau. Le concept du premier prototype est validé sur iPhone selon l’utilisateur
-le 17 décembre 2026. La deuxième itération compte quatre niveaux et évalue le
-placement libre, l’inventaire multiple et une difficulté accrue avant toute décision
-de système quotidien. Voir le [périmètre du prototype](daily-escape-prototype.md).
+le 17 décembre 2026. Le niveau 4 et sa difficulté sont ensuite validés sur iPhone.
+La troisième itération, le 19 décembre, conserve strictement les quatre niveaux
+et améliore uniquement la manipulation : glissement continu et placement par deux
+touchers, sans destinations suggérées. Aucun système quotidien ajouté. Voir le [périmètre du prototype](daily-escape-prototype.md).
 
 ### Daily Impossible — en pause
 

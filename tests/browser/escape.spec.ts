@@ -121,6 +121,7 @@ test('support cannot be recovered while occupied, then returns once dependents a
   await object(page, 'crate-1').tap(); await page.getByRole('button', { name: 'Ranger', exact: true }).tap();
   await expect(page.locator('#message')).toContainText('Impossible ici');
   await expect(object(page, 'crate-1')).toHaveCount(1);
+  await object(page, 'crate-1').tap(); // Cancel the refused recovery selection.
   await object(page, 'spring-2').tap(); await page.getByRole('button', { name: 'Ranger', exact: true }).tap();
   await object(page, 'bridge-2').tap(); await page.getByRole('button', { name: 'Ranger', exact: true }).tap();
   await object(page, 'crate-1').tap(); await page.getByRole('button', { name: 'Ranger', exact: true }).tap();
@@ -222,4 +223,120 @@ test('rules explain free dragging and recovery without showing destinations', as
   await object(page, 'crate').tap();
   await expect(page.locator('[data-col], #targets, .placement')).toHaveCount(0);
   await expect(page.locator('#message')).not.toContainText('pointillée');
+});
+
+// Tap placement uses the same object-centre convention as inventory dragging.
+async function tapPlace(page: Page, id: string, col: number, row: number) {
+  await (await object(page, id).count() ? object(page, id) : stock(page, id.split('-')[0]!)).tap();
+  const p = await world(page, col * 40 + (id.startsWith('bridge') ? 40 : 20), row * 40 - 20);
+  await page.touchscreen.tap(p.x, p.y);
+}
+for (const index of [0, 1, 2, 3]) test(`level ${index + 1} also wins with selection then terrain taps`, async ({ page }) => {
+  await page.getByRole('button', { name: `Niveau ${index + 1}`, exact: true }).tap();
+  for (const [id, p] of solutions[index]!) {
+    await tapPlace(page, id, p.col, p.row);
+    await expect(object(page, id)).toHaveAttribute('transform', `translate(${p.col * 40} ${p.row * 40})`);
+  }
+  await expect(page.locator('#actions')).toHaveText(String(solutions[index]!.length));
+  await expect(page.locator('[data-col], #targets, .placement')).toHaveCount(0);
+  await start(page); await mode(page, 'won');
+});
+
+test('drag follows sub-cell finger movement continuously and snaps only on release', async ({ page }) => {
+  const from = await center(page, 'crate'), to = await destination(page, 'crate', 1, 4);
+  const initial = await object(page, 'crate').getAttribute('transform');
+  await page.mouse.move(from.x, from.y); await page.mouse.down();
+  await page.mouse.move(to.x + 3, to.y + 2);
+  const ghost = page.locator('#ghost > g');
+  const read = () => ghost.evaluate(node => {
+    const m = new DOMMatrix(getComputedStyle(node).transform); return { x: m.e, y: m.f };
+  });
+  const first = await read();
+  await ghost.evaluate(node => node.setAttribute('data-retained', 'yes'));
+  await page.mouse.move(to.x + 5, to.y + 3);
+  const second = await read();
+  expect(second.x - first.x).toBeCloseTo(2, 1); expect(second.y - first.y).toBeCloseTo(1, 1);
+  await expect(ghost).toHaveAttribute('data-retained', 'yes');
+  await expect(object(page, 'crate')).toHaveAttribute('transform', initial!);
+  await expect(object(page, 'crate')).toHaveCSS('opacity', '0');
+  await expect(page.locator('#actions')).toHaveText('0');
+  await page.mouse.up();
+  await expect(object(page, 'crate')).toHaveAttribute('transform', 'translate(40 160)');
+  await expect(page.locator('#ghost')).toBeEmpty();
+});
+
+test('inventory tap toggles selection, small finger jitter stays a tap, and invalid taps preserve stock', async ({ page }) => {
+  await page.getByRole('button', { name: 'Niveau 4', exact: true }).tap();
+  const from = await center(page, 'crate-1');
+  await page.mouse.move(from.x, from.y); await page.mouse.down();
+  await page.mouse.move(from.x + 3, from.y + 2); await page.mouse.up();
+  await expect(stock(page, 'crate')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#ghost')).toBeEmpty();
+  await stock(page, 'crate').tap();
+  await expect(stock(page, 'crate')).toHaveAttribute('aria-pressed', 'false');
+  const p = await world(page, 5 * 40 + 20, 8 * 40 - 20);
+  await page.touchscreen.tap(p.x, p.y);
+  await expect(object(page, 'crate-1')).toHaveCount(0);
+  await stock(page, 'crate').tap();
+  const invalid = await world(page, 3 * 40 + 20, 4 * 40 - 20);
+  await page.touchscreen.tap(invalid.x, invalid.y);
+  await expect(stock(page, 'crate')).toHaveAccessibleName('Caisse : 2 disponibles sur 2');
+  await expect(stock(page, 'crate')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#actions')).toHaveText('0');
+  await page.touchscreen.tap(p.x, p.y);
+  await expect(object(page, 'crate-1')).toHaveCount(1);
+  await expect(stock(page, 'crate')).toHaveAccessibleName('Caisse : 1 disponibles sur 2');
+});
+
+test('tap repositioning and dragging coexist; a terrain swipe never places a selected object', async ({ page }) => {
+  await page.getByRole('button', { name: 'Niveau 4', exact: true }).tap();
+  await tapPlace(page, 'crate-1', 5, 8);
+  await tapPlace(page, 'crate-1', 8, 8);
+  await expect(object(page, 'crate-1')).toHaveAttribute('transform', 'translate(320 320)');
+  await put(page, 'crate-1', 5, 8);
+  await expect(object(page, 'crate-1')).toHaveAttribute('transform', 'translate(200 320)');
+  await stock(page, 'crate').tap();
+  const a = await world(page, 140, 180), b = await world(page, 340, 300);
+  await move(page, a, b);
+  await expect(object(page, 'crate-2')).toHaveCount(0);
+  await expect(page.locator('#actions')).toHaveText('3');
+  await stock(page, 'crate').tap(); // Deselect the unplaced second copy.
+  await object(page, 'crate-1').tap(); await page.locator('#return').tap();
+  await expect(stock(page, 'crate')).toHaveAccessibleName('Caisse : 2 disponibles sur 2');
+});
+
+test('rejected drag returns naturally without changing the plan and can be interrupted', async ({ page }) => {
+  await page.evaluate(() => {
+    const original = Element.prototype.animate;
+    Element.prototype.animate = function (frames, options) {
+      if (this.parentElement?.id === 'ghost') document.body.dataset.returnAnimation = JSON.stringify({ frames, options });
+      return original.call(this, frames, options);
+    };
+  });
+  await put(page, 'crate', 3, 4);
+  const motion = await page.locator('body').getAttribute('data-return-animation');
+  const recorded = JSON.parse(motion!);
+  expect(recorded.options.duration).toBe(160);
+  expect(recorded.frames[0].transform).not.toBe(recorded.frames[1].transform);
+  await expect(page.locator('#ghost')).toBeEmpty();
+  await expect(object(page, 'crate')).toHaveAttribute('transform', 'translate(120 280)');
+  await expect(object(page, 'crate')).toHaveCSS('opacity', '1');
+  await expect(page.locator('#actions')).toHaveText('0');
+  await put(page, 'crate', 3, 4);
+  await page.getByRole('button', { name: 'Niveau 4', exact: true }).tap();
+  await expect(page.locator('#ghost')).toBeEmpty();
+  await expect(page.locator('#actions')).toHaveText('0');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await put(page, 'crate-1', 3, 4);
+  await expect(page.locator('#ghost')).toBeEmpty();
+  await expect(stock(page, 'crate')).toHaveAccessibleName('Caisse : 2 disponibles sur 2');
+});
+
+test('release coordinates decide the drop even without an intermediate move event', async ({ page }) => {
+  const from = await center(page, 'crate'), to = await destination(page, 'crate', 1, 4);
+  await page.mouse.move(from.x, from.y); await page.mouse.down();
+  await page.locator('#escape').dispatchEvent('pointerup', { pointerId: 1, isPrimary: true, clientX: to.x, clientY: to.y });
+  await page.mouse.up();
+  await expect(object(page, 'crate')).toHaveAttribute('transform', 'translate(40 160)');
+  await expect(page.locator('#actions')).toHaveText('1');
 });

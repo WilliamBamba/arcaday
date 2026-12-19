@@ -1,9 +1,12 @@
-# Daily Escape — deuxième itération expérimentale
+# Daily Escape — troisième itération ergonomique
 
 Le 17 décembre 2026, l’utilisateur rapporte un essai du premier prototype sur
 **iPhone réel** : règles intuitives, simulation satisfaisante, envie de réessayer
 et de découvrir un défi le lendemain. Le concept est validé ; manipulation et
-difficulté doivent progresser. Cette validation ne couvre pas encore l’itération 2.
+difficulté devaient progresser. Le 19 décembre, le niveau 4 et sa difficulté sont
+validés sur iPhone : au moins 15 essais avant de demander la solution. La
+manipulation restait inconfortable. Cette troisième itération change uniquement
+les gestes ; niveaux, solutions, validation physique et simulation sont conservés.
 Daily Impossible reste en pause, avec ses sources et ses travaux préservés.
 
 ## Jouer
@@ -13,23 +16,31 @@ Les quatre niveaux sont librement accessibles hors simulation.
 
 1. Observer le terrain et le drapeau.
 2. **Glisser** un objet depuis l’inventaire ou depuis sa position sur le terrain.
-   Le point de saisie est conservé ; une grille invisible aimante discrètement
-   le dépôt. Les zones de saisie invisibles mesurent au moins 44 px ; le terrain
+   L’objet suit continuellement le doigt, sans sauts de cases, y compris entre
+   inventaire et terrain. Le point de saisie est conservé ; seule la position au
+   relâchement est aimantée sur la grille invisible. Les zones de saisie invisibles mesurent au moins 44 px ; le terrain
    garde sa taille pendant le geste. Seul l’objet manipulé est prévisualisé, sans cases possibles,
    destinations utiles, indication de validité anticipée ni solution affichée.
    Le nœud touché est conservé au début du geste ; le comportement natif de
    `touchstart` est annulé sur les objets pour que PLAY réponde dès le premier
    appui après un glissement, sans délai artificiel.
+   Autre possibilité : **toucher l’objet, puis toucher sa destination** (le centre
+   de l’objet à placer). Retoucher l’objet sélectionné annule la sélection, dans
+   l’inventaire comme sur le terrain. Les deux gestes cohabitent sans réglage.
 3. **PLAY** lance le personnage autonome. Édition, inventaire et navigation sont
    verrouillés pendant la simulation. Une page masquée met l’animation en pause.
 4. **MODIFIER** retrouve exactement la disposition préparée après victoire/échec.
 
-Un dépôt invalide ou un geste interrompu conserve l’objet à son emplacement
-précédent (ou en réserve). Pour récupérer un objet, le glisser vers l’inventaire,
+Un dépôt invalide fait revenir l’objet vers son emplacement précédent (ou sa
+réserve) en 160 ms ; sans animation si la réduction des animations est demandée.
+Un geste interrompu conserve aussi la disposition. Une nouvelle manipulation peut
+interrompre le retour immédiatement, sans blocage. Pour récupérer un objet, le glisser vers l’inventaire,
 ou le sélectionner sur le terrain puis toucher **Ranger**. Retirer d’abord ce
 qu’il porte. **Annuler** rétablit le placement précédent ; **↺** restaure le niveau.
-Le placement par deux appuis sur des emplacements suggérés de l’itération 1 a
-été retiré. La manipulation complète au clavier n’est pas implémentée.
+Aucun emplacement suggéré : le second toucher désigne librement le terrain, même
+sur un objet servant d’appui. Tant qu’un objet est sélectionné, toucher un autre
+objet sur le terrain tente ce placement ; retoucher la sélection permet d’en
+choisir une autre. La manipulation complète au clavier n’est pas implémentée.
 
 ## Inventaire et règles physiques
 
@@ -73,7 +84,8 @@ nouvelle mécanique : l’emploi des caisses comme appuis, les hauteurs, les fos
 et un plafond bas créent des choix de construction et de trajectoire. Le terrain
 passe de 8 à 10 colonnes, mais reste entièrement visible en portrait, sans caméra,
 zoom ni défilement. Cible de résolution **2–3 minutes**, à mesurer sur iPhone ;
-ni durée humaine ni difficulté perçue ne sont déduites du simulateur.
+la durée humaine n’est pas mesurée. La difficulté est validée par le retour
+utilisateur ; aucune modification du niveau n’est faite dans l’itération 3.
 
 ## Vérification de l’unicité
 
@@ -118,9 +130,12 @@ réinitialisation, interruptions, absence de destinations proposées et les form
 WebKit Linux vérifie les Pointer Events, les boutons tactiles et les mêmes règles.
 La CI existante reste sous Chromium.
 
-À valider maintenant sur iPhone réel : précision du dépôt sans cases visibles,
-saisie/récupération des petits objets, lisibilité de l’inventaire, difficulté et
-temps du niveau 4. Les deux gestes de manipulation de l’itération 1 ne sont pas
-une validation des nouveaux gestes. Aucun son, backend, comptes, classement,
+À valider maintenant sur iPhone réel : fluidité perçue, précision du dépôt,
+cohabitation des deux méthodes et retour après refus. Le seuil de déplacement est
+de 7 px CSS, sans délai temporel ; sous ce seuil le geste reste un toucher. Le
+rendu réutilise un seul dessin et modifie uniquement sa transformation à chaque
+Pointer Event, sans interpolation ni arrondi. Aucun décalage vertical artificiel
+n’est ajouté : le point de saisie reste fidèle au geste. Les tests WebKit Linux
+ne constituent pas une mesure de latence ou un essai Safari sur iPhone. Aucun son, backend, comptes, classement,
 persistance intersession, génération quotidienne, monétisation, 3D ou distribution
 native ajouté. Paysage et très petits écrans hors cible du prototype portrait.

@@ -1,19 +1,23 @@
 # Arcaday — mémoire du projet
 
-État consolidé le **17 décembre 2026 (UTC)** pour la deuxième itération Daily Escape.
+État consolidé le **19 décembre 2026 (UTC)** pour la troisième itération Daily Escape.
 Commencer par la section 0, puis vérifier Git, la PR et `release.json`.
 **Vérifié** désigne les observations des outils ; **rapporté** les confirmations
 utilisateur. La validation humaine du plaisir et du confort iPhone reste distincte
 des tests automatiques.
 
-## 0. Priorité actuelle — Daily Escape, itération 2
+## 0. Priorité actuelle — Daily Escape, itération 3
 
 ### Validation produit et livraison
 
 - **Rapporté par l’utilisateur le 17 décembre :** le premier prototype a été testé
   sur iPhone réel. Concept validé : règles intuitives, simulation satisfaisante,
   envie de recommencer et de découvrir le niveau du lendemain. Manipulation et
-  difficulté doivent être améliorées. La nouvelle itération attend son essai iPhone.
+  difficulté devaient être améliorées.
+- **Rapporté ensuite, confirmé le 19 décembre :** le niveau 4 et sa difficulté sont
+  validés sur iPhone réel ; au moins 15 essais avant de demander la solution. Le
+  glisser-déposer reste inconfortable. L’itération 3 porte uniquement sur les gestes :
+  ne modifier ni niveaux, ni solutions, ni validation physique, ni simulation.
 - **Daily Impossible reste en pause.** Son implémentation, ses niveaux et ses tests
   restent intacts. Aucun merge, backend, classement, compte, quotidien ou 3D ajouté.
 - Branche `codex/daily-escape-prototype`, poursuite explicite de la **PR #11**, ouverte
@@ -24,7 +28,15 @@ des tests automatiques.
   leurs géométries. Le quatrième dispose de deux caisses, deux ponts et deux
   trampolines : appuis à construire, deux fosses, plafond bas, deux trajectoires
   de saut à préparer. Aucun nouveau type d’objet ni changement des paramètres de saut.
-- Glisser-déposer direct, grille invisible, point de saisie conservé, zones de
+- Glisser-déposer continu : aperçu SVG fidèle suivant les coordonnées du doigt
+  sans arrondi ni reconstruction à chaque mouvement, y compris entre réserve et
+  terrain. Aimantement uniquement au relâchement ; refus = retour animé de 160 ms
+  (immédiat avec réduction des animations). Aucun délai de maintien.
+- Deuxième méthode : toucher l’objet puis sa destination sur le terrain. Retoucher
+  l’objet sélectionné annule la sélection, y compris dans la réserve. Un seuil de
+  7 px distingue le glissement du toucher. Un glissement sur du terrain vide ne
+  dépose rien. Les deux gestes cohabitent sans mode ni confirmation.
+- Grille invisible, point de saisie conservé, zones de
   saisie d’au moins 44 px et terrain stable pendant le geste. Aucune case
   disponible ou destination suggérée. Dépôt invalide/interruption = retour à la
   position précédente, sans consommation de stock/action. Les placements inutiles
@@ -37,7 +49,8 @@ des tests automatiques.
   récupération par glissement vers l’inventaire ou sélection + Ranger. Caisses
   récupérables elles aussi ; cela simplifie parfois les anciens niveaux. Supports
   occupés protégés, Annuler et réinitialisation conservés. Deux appuis sur des
-  destinations suggérées retirés ; déplacement complet au clavier non implémenté.
+  destinations suggérées toujours absents ; placement par deux touchers libres
+  réintroduit, sans cibles. Déplacement complet au clavier non implémenté.
 - Personnage autonome, PLAY manuel, aucune édition pendant la simulation ; victoire
   au drapeau, MODIFIER conserve le plan après échec. Configurations et compteurs par
   niveau conservés pendant la session seulement ; rechargement = remise à zéro.
@@ -60,7 +73,9 @@ des tests automatiques.
   précédente, sans installation système. Les deux tests tactiles natifs CDP
   restent réservés à Chromium ; WebKit teste les Pointer Events et boutons tactiles.
 - **2–3 minutes de résolution reste une cible humaine**, pas une mesure obtenue.
-  L’unicité ne prouve ni plaisir ni difficulté. Confirmer gestes et défi sur iPhone.
+  La difficulté est désormais validée par l’utilisateur ; confirmer uniquement
+  le confort des nouveaux gestes sur iPhone. Les tests ne mesurent pas la latence
+  perçue ni la fluidité sur appareil réel.
 
 ### Publication et prochaine action
 
@@ -70,12 +85,12 @@ des tests automatiques.
   types/unitaires/navigateur/build, ancienne release conservée, vérifications HTTPS
   et navigateur, restauration si échec. Aucun service ni réseau modifié.
 - Dernière révision vérifiée avant cette itération :
-  `cbbd77b3d3e1070dbbc92e02b2026ae8df934eb8`. Pour la nouvelle révision effectivement
+  `5ac5a6da55fdf0037a97257b2dcd9afce09528f4`. Pour la nouvelle révision effectivement
   servie, lire `/release.json` et le rapport de la PR #11. Ne pas déduire le SHA
   déployé d’un HEAD documentaire ni créer de commit d’horodatage.
-- **Prochaine action : essai iPhone de l’itération 2**, particulièrement la saisie,
-  récupération et précision sans guides, puis mesurer résolution et ressenti du
-  niveau 4. Ajuster selon ces observations, sans fusion ou système quotidien anticipé.
+- **Prochaine action : essai iPhone de l’itération 3**, comparer le suivi continu
+  au placement par deux touchers, la précision du dépôt et le retour après refus.
+  Conserver strictement le niveau 4 validé et sa solution ; aucune fusion.
 
 Les sections suivantes conservent le contexte et l’historique Daily Impossible.
 La priorité et l’état courant ci-dessus remplacent son ancienne feuille de route.

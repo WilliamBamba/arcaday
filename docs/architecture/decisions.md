@@ -181,13 +181,23 @@ Registre initial établi le **8 novembre 2026** à partir d’[AGENTS.md](../../
 ## ADR-020 — Placement libre, exemplaires multiples et défi à solution vérifiée
 
 - **Date** : 2026-12-17.
-- **Statut** : itération explicitement demandée après validation du concept sur iPhone ; nouvelles interactions et difficulté à confirmer sur appareil réel.
+- **Statut** : implémentée ; niveau 4 et difficulté ensuite validés sur iPhone par l’utilisateur. Ergonomie remplacée par ADR-021, règles et niveaux conservés.
 - **Contexte** : les destinations suggérées facilitent excessivement les premiers niveaux ; l’utilisateur veut manipuler librement les objets et évaluer un véritable défi avec au moins six exemplaires.
 - **Décision** : supprimer les cibles de placement et conserver une grille invisible avec aimantement. Pointer Events avec capture et conservation du point de saisie ; refus transactionnel avec retour à l’origine. Séparer identifiant d’instance et type, grouper le stock par type, autoriser la récupération de chaque objet y compris les caisses. Aucun indice de destination utile ; un placement physique peut être perdant.
 - **Justification** : garder un modèle déterministe simple, lisible et manipulable au doigt sans inventaire occupant plusieurs rangées. Caisses, ponts et trampolines suffisent au défi ; pas de nouvelle mécanique générale.
 - **Conséquences** : les ponts acceptent terrain plat, ancrages dans les murs et caisses comme appuis. Une jonction de deux ponts sans appui ne constitue pas un ancrage. Le départ est occupé, mais bloquer le drapeau est permis. Les supports occupés ne peuvent pas être retirés. Les trois anciennes géométries sont préservées, la récupération des caisses peut en simplifier la résolution.
 - **Niveau 4** : terrain fini 10 × 11 cases, visible en portrait, deux caisses/deux ponts/deux trampolines, appuis à différentes hauteurs et plafond bas. Un test hors jeu énumère 2 235 états d’appuis et 102 960 simulations ; une configuration gagnante, copies identiques interchangeables et inventaires incomplets inclus. Les dépendances d’appui sont acycliques ; les trampolines ne portant rien, leur placement en dernier suffit à couvrir les configurations. Aucun générateur ni solveur embarqué.
 - **Limites** : preuve liée à la grille, aux règles et aux paramètres actuels. Objectif humain 2–3 minutes non mesuré, nouvelle ergonomie à tester sur iPhone. Placement par deux appuis suggérés d’ADR-019 retiré ; manipulation complète au clavier hors de cette itération. Aucun changement de backend, infrastructure, déploiement ou fusion ; autorisation privée ADR-015 conservée.
+
+## ADR-021 — Deux gestes de placement sans modification du gameplay
+
+- **Date** : 2026-12-19.
+- **Statut** : demandé et implémenté ; confort des nouveaux gestes à confirmer sur iPhone.
+- **Contexte** : niveau 4 et difficulté validés sur appareil réel, mais glisser-déposer inconfortable. Niveaux, solutions, règles et simulation explicitement gelés pour cette itération.
+- **Décision** : aperçu SVG dans une couche couvrant l’écran, créé une fois par glissement et déplacé directement en coordonnées continues. Aucun arrondi pendant le mouvement ; grille invisible appliquée au relâchement. Point de saisie conservé, sans décalage ajouté. Retour de 160 ms après refus, interrompable et désactivé si réduction des animations.
+- **Deux touchers** : sélection d’un exemplaire puis toucher du terrain pour positionner son centre. Retoucher la sélection annule ; un seuil de 7 px CSS distingue glissement et toucher sans délai de maintien. Un appui sur un autre objet pendant une sélection est une tentative de placement, permettant d’utiliser les appuis. Aucun indice de destination, mode, confirmation ou validation différente.
+- **Justification** : supprimer les sauts de case et offrir une alternative qui ne masque pas la destination avec le doigt, en conservant le modèle de placement transactionnel existant. Pas de dépendance ni système gestuel général.
+- **Conséquences** : remplace les interactions d’ADR-020 seulement. Tests des deux méthodes, du suivi sous la taille d’une case, du stock, des refus, interruptions, quatre solutions et audit d’unicité conservé. La preuve reste liée aux mêmes règles discrètes. Pas de modification de Daily Impossible ou de l’infrastructure.
 
 ## Orientations et choix encore à confirmer
 
