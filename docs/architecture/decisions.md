@@ -199,6 +199,16 @@ Registre initial établi le **8 novembre 2026** à partir d’[AGENTS.md](../../
 - **Justification** : supprimer les sauts de case et offrir une alternative qui ne masque pas la destination avec le doigt, en conservant le modèle de placement transactionnel existant. Pas de dépendance ni système gestuel général.
 - **Conséquences** : remplace les interactions d’ADR-020 seulement. Tests des deux méthodes, du suivi sous la taille d’une case, du stock, des refus, interruptions, quatre solutions et audit d’unicité conservé. La preuve reste liée aux mêmes règles discrètes. Pas de modification de Daily Impossible ou de l’infrastructure.
 
+## ADR-022 — Solveur exhaustif hors navigateur et simulation commune
+
+- **Date** : 2026-12-24.
+- **Statut** : implémenté et vérifié sur les quatre niveaux historiques.
+- **Contexte** : transformer la preuve spécifique du niveau 4 en validation réutilisable sans changer les règles du joueur.
+- **Décision** : énumérer les appuis par parcours avec déduplication des configurations spatiales, puis les trampolines, qui ne portent aucun objet. Inclure les inventaires incomplets et quotienter les permutations des copies identiques. Une deuxième victoire suffit à rejeter ; atteindre le budget sans terminer donne `incomplete`, jamais `unique`.
+- **Simulation** : le solveur appelle le même intégrateur à 60 Hz, sans conserver les images intermédiaires. Le jeu conserve sa trace animée ; paramètres, ordre des collisions et règles de placement restent identiques. L'audit historique retrouve 2 235 états d'appuis et 102 960 simulations.
+- **Nécessité** : une solution unique utilisant tout le stock, dans une recherche couvrant aussi les sous-inventaires, prouve qu'aucun objet ni chaîne d'appuis ne peut simplement être retiré en conservant une victoire valide.
+- **Limites** : preuve liée à la grille et aux règles actuelles, dépendances assemblables sans cycle. Le budget borne les simulations, pas une promesse de temps universel. Le solveur reste dans `scripts/escape`, hors du graphe du build navigateur.
+
 ## Orientations et choix encore à confirmer
 
 - Architecture au-delà du prototype statique, hébergement public et distribution iOS/Android.

@@ -56,25 +56,29 @@ export interface Frame {
 }
 
 /** Fixed 60 Hz simulation, independent of display refresh rate or user input. */
-export function simulate(level: EscapeLevel, items: Item[]): Frame[] {
+function run(level: EscapeLevel, items: Item[], record: boolean): Frame[] {
   const solids = surfaces(level, items);
   let state: Frame = { ...level.start, vy: 0, grounded: true, status: 'running', reason: '', bounce: false };
   const frames = [{ ...state }];
   const usedSprings = new Set<string>();
   for (let tick = 0; tick < 600 && state.status === 'running'; tick++) {
-    const old = state;
-    state = { ...old, bounce: false, springId: undefined };
+    const oldY = state.y, wasGrounded = state.grounded;
+    state.bounce = false; state.springId = undefined;
     const spring = items.find(i => i.kind === 'spring' && i.position && !usedSprings.has(i.id)
-      && old.grounded && Math.abs(old.y - i.position.row) < 0.02
-      && old.x >= i.position.col + 0.48 && old.x <= i.position.col + 0.58);
+      && wasGrounded && Math.abs(oldY - i.position.row) < 0.02
+      && state.x >= i.position.col + 0.48 && state.x <= i.position.col + 0.58);
     if (spring) { state.vy = -8.2; state.grounded = false; state.bounce = true; state.springId = spring.id; usedSprings.add(spring.id); }
     state.x += 1.8 * DT;
     state.vy += 13 * DT;
     state.y += state.vy * DT;
     state.grounded = false;
-    const landings = solids.filter(s => state.vy >= 0 && old.y <= s.y + EPS && state.y >= s.y
-      && state.x + 0.21 > s.x + EPS && state.x - 0.21 < s.x + s.w - EPS).sort((a, b) => a.y - b.y);
-    if (landings[0]) { state.y = landings[0].y; state.vy = 0; state.grounded = true; }
+    let landing: Platform | undefined;
+    for (const surface of solids) {
+      if (state.vy >= 0 && oldY <= surface.y + EPS && state.y >= surface.y
+        && state.x + 0.21 > surface.x + EPS && state.x - 0.21 < surface.x + surface.w - EPS
+        && (!landing || surface.y < landing.y)) landing = surface;
+    }
+    if (landing) { state.y = landing.y; state.vy = 0; state.grounded = true; }
     const body = { x: state.x - 0.21, y: state.y - 0.7, w: 0.42, h: 0.7 };
     if (solids.some(s => overlap(body, s))) {
       state.status = 'lost';
@@ -86,10 +90,13 @@ export function simulate(level: EscapeLevel, items: Item[]): Frame[] {
     } else if (state.grounded && Math.abs(state.x - level.flag.x) < 0.2 && Math.abs(state.y - level.flag.y) < 0.05) {
       state.status = 'won'; state.reason = 'Chaque chose à sa place. Bien joué !';
     }
-    frames.push({ ...state });
+    if (record) frames.push({ ...state });
   }
-  if (state.status === 'running') {
-    frames.push({ ...state, status: 'lost', reason: 'Le drapeau est encore hors de portée. Essayez une autre disposition.' });
-  }
+  if (state.status === 'running') state = { ...state, status: 'lost', reason: 'Le drapeau est encore hors de portée. Essayez une autre disposition.' };
+  if (!record || frames.at(-1)?.status === 'running') frames.push({ ...state });
   return frames;
 }
+
+export const simulate = (level: EscapeLevel, items: Item[]) => run(level, items, true);
+/** Same integration and collisions, without retaining animation frames. */
+export const outcome = (level: EscapeLevel, items: Item[]) => run(level, items, false).at(-1)!;
