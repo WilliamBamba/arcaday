@@ -1,16 +1,15 @@
 # Arcaday — Daily Escape / Daily Impossible
 
-**Daily Escape** est le prototype expérimental prioritaire depuis le 16 décembre
-2026. Ouvrir **`/escape.html`** : préparer le parcours avec une caisse, un pont et
-un trampoline, puis lancer PLAY. Quatre niveaux libres d’accès, placement par
-glissement continu ou par deux touchers, sans destinations suggérées. Inventaire
-multiple, simulation déterministe et reprise de la disposition
-après échec. Aucun compte ni backend.
+**Daily Escape** propose maintenant un défi quotidien commun en UTC, une progression
+locale et un mode entraînement. Ouvrir **`/escape.html`** : préparer le terrain avec
+caisses, ponts et trampolines, puis lancer PLAY. Les gestes validés et les quatre
+niveaux historiques restent disponibles. Aucun compte ni backend.
 
-Voir le [guide Daily Escape](docs/daily-escape-prototype.md) pour les règles,
-l’architecture, les vérifications et les limites. Le build contient les deux pages ;
-Escape utilise TypeScript/DOM/SVG et ne charge pas Phaser. Les dépendances et la
-procédure de prévisualisation restent les mêmes.
+Le catalogue est généré hors navigateur et chaque niveau accepté possède une
+solution unique prouvée par recherche exhaustive. Voir le [guide quotidien](docs/daily-escape-daily.md)
+pour la génération, le calendrier, la persistance et leurs limites, ainsi que le
+[guide du prototype](docs/daily-escape-prototype.md) pour les règles et les gestes.
+Le build contient les deux pages ; Escape utilise TypeScript/DOM/SVG sans Phaser.
 
 **Daily Impossible est en pause.** Son prototype et ses travaux sont préservés,
 et restent accessibles à la racine `/`. Les sections suivantes décrivent ce jeu.

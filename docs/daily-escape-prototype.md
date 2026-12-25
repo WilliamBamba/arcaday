@@ -1,3 +1,8 @@
+> Depuis le 24 décembre 2026, le [mode quotidien et le catalogue généré](daily-escape-daily.md)
+> prolongent ce prototype. Ce document conserve les règles et l'historique des
+> quatre niveaux ; les anciennes exclusions du quotidien et de la persistance sont
+> remplacées par le nouveau guide. Ergonomie validée sur iPhone selon l'utilisateur.
+
 # Daily Escape — troisième itération ergonomique
 
 Le 17 décembre 2026, l’utilisateur rapporte un essai du premier prototype sur

@@ -1,13 +1,26 @@
-import { columnsOf, rowsOf, copyItems, levels, type Item, type Kind, type Position } from './levels';
+import { columnsOf, rowsOf, copyItems, levels as historicalLevels, type Item, type Kind, type Position } from './levels';
 import { DT, place, simulate, widthOf, type Frame } from './engine';
 import { heroArt, icon, objectArt } from './art';
 import './style.css';
+import catalogueData from './catalogue.json';
+import { challenge, fresh, restore, storageKey, timeLabel, type CatalogueEntry, type Progress } from './daily';
+const catalogue = catalogueData as CatalogueEntry[];
+const levels = [...historicalLevels, ...catalogue.map(e => e.level)];
 
 const root = document.querySelector<HTMLElement>('#escape')!;
 const names: Record<Kind, string> = { crate: 'Caisse', bridge: 'Pont', spring: 'Trampoline' };
-interface Progress { items: Item[]; history: Item[][]; attempts: number; actions: number; won: boolean }
-const progress: Progress[] = levels.map(l => ({ items: copyItems(l.items), history: [], attempts: 0, actions: 0, won: false }));
+const progress: Progress[] = levels.map(fresh);
+let currentDay = challenge(Date.now(), catalogue);
+let storageFailed = false;
+let dailyProgress = readDaily();
+let activity: 'daily' | 'training' | 'history' = new URLSearchParams(location.search).get('mode') === 'history' ? 'history' : 'daily';
 let index = 0;
+let lastClock = performance.now();
+let clockVisible = !document.hidden;
+function readDaily() {
+  try { return restore(localStorage.getItem(storageKey(currentDay.date,currentDay.entry.id)),currentDay.entry.level); }
+  catch { storageFailed = true; return fresh(currentDay.entry.level); }
+}
 let selected: string | null = null;
 let mode: 'edit' | 'running' | 'won' | 'lost' = 'edit';
 let trace: Frame[] = [];
@@ -21,14 +34,15 @@ interface Gesture {
 }
 let pointer: Gesture | null = null;
 let returning: Animation | null = null;
-const level = () => levels[index]!;
-const session = () => progress[index]!;
+const level = () => activity === 'daily' ? currentDay.entry.level : levels[index]!;
+const session = () => activity === 'daily' ? dailyProgress : progress[index]!;
 
 root.innerHTML = `
-  <header class="brand"><a href="/" aria-label="Ouvrir Daily Impossible, prototype en pause">ARCADAY<span> / NUSINI</span></a><span class="lab-tag">PLAY LAB · 03</span></header>
+  <header class="brand"><a href="/" aria-label="Ouvrir Daily Impossible, prototype en pause">ARCADAY<span> / NUSINI</span></a><button id="library" class="lab-tag">MODES</button></header>
   <div class="game-heading"><div><p class="eyebrow">PRÉPAREZ. LANCEZ. ÉVADEZ-VOUS.</p><h1>Daily Escape<span>↗</span></h1></div><button id="help" aria-label="Règles du jeu">?</button></div>
-  <nav class="levels" aria-label="Niveaux de démonstration">${levels.map((_, i) => `<button data-level="${i}" aria-label="Niveau ${i + 1}"><span class="level-number">0${i + 1}</span> ${['Déplacer', 'Franchir', 'Combiner', 'Défi'][i]}<span class="completion" aria-hidden="true"></span></button>`).join('')}</nav>
-  <section class="level-heading"><div><p id="level-subtitle" class="eyebrow"></p><h2 id="level-name"></h2></div><div class="counters"><span><b id="attempts">0</b> essais</span><span><b id="actions">0</b> actions</span></div></section>
+  <nav id="history-nav" class="levels" aria-label="Niveaux de démonstration">${historicalLevels.map((_, i) => `<button data-level="${i}" aria-label="Niveau ${i + 1}"><span class="level-number">0${i + 1}</span> ${['Déplacer', 'Franchir', 'Combiner', 'Défi'][i]}<span class="completion" aria-hidden="true"></span></button>`).join('')}</nav>
+  <nav id="game-nav" class="levels" aria-label="Modes de jeu"><button id="daily">Quotidien</button><button id="training">Entraînement</button><button id="historical">Niveaux tests</button></nav>
+  <section class="level-heading"><div><p id="level-subtitle" class="eyebrow"></p><h2 id="level-name"></h2></div><div class="counters"><span><b id="attempts">0</b> essais</span><span><b id="actions">0</b> actions</span><span id="timer-wrap"><b id="timer">0:00</b> temps actif</span></div></section>
   <div class="stage">
     <div class="stage-label"><span id="phase">● PRÉPARATION</span><span>AUTO-RUN →</span></div>
     <svg id="board" viewBox="-16 64 352 320" aria-label="Parcours de profil : départ à gauche, drapeau à droite">
@@ -43,7 +57,8 @@ root.innerHTML = `
   <p id="message" role="status" aria-live="polite"></p>
   <section class="toolbox" aria-label="Inventaire limité"><div class="toolbox-heading"><span>VOTRE ATELIER</span><div><button id="return" disabled>Ranger</button><button id="undo" aria-label="Annuler la dernière action" disabled>↶ Annuler</button></div></div><div id="inventory"></div></section>
   <div class="launch-row"><button id="reset" aria-label="Réinitialiser la disposition">↺</button><button id="play"><span>▶</span> PLAY <small>Lancer le parcours</small></button><button id="next" hidden>Niveau suivant →</button></div>
-  <dialog id="rules"><form method="dialog"><p class="eyebrow">DAILY ESCAPE · PROTOTYPE</p><h2>Vous préparez.<br>Il se débrouille.</h2><p>Votre petit explorateur avance toujours vers la droite. À vous de lui ouvrir la route jusqu’au drapeau.</p><ol><li><b>Observez</b> le parcours entièrement visible.</li><li><b>Déplacez</b> les objets avec un doigt. Depuis la réserve ou directement sur le terrain. Vous pouvez aussi toucher un objet, puis toucher sa destination.</li><li><b>PLAY</b> : regardez votre plan prendre vie ! Après un échec, votre disposition est conservée.</li></ol><p>Le pont couvre deux cases. Le trampoline déclenche toujours le même saut. Caisses et ponts peuvent porter des objets. Retouchez l’objet sélectionné pour annuler sa sélection. Pour récupérer un objet, glissez-le vers l’inventaire ou sélectionnez-le puis touchez Ranger.</p><p>Les quatre niveaux sont libres d’accès. Les essais et actions restent en mémoire jusqu’au rechargement de la page.</p><button>À moi de jouer</button></form></dialog>`;
+  <dialog id="rules"><form method="dialog"><p class="eyebrow">DAILY ESCAPE · PROTOTYPE</p><h2>Vous préparez.<br>Il se débrouille.</h2><p>Votre petit explorateur avance toujours vers la droite. À vous de lui ouvrir la route jusqu’au drapeau.</p><ol><li><b>Observez</b> le parcours entièrement visible.</li><li><b>Déplacez</b> les objets avec un doigt. Depuis la réserve ou directement sur le terrain. Vous pouvez aussi toucher un objet, puis toucher sa destination.</li><li><b>PLAY</b> : regardez votre plan prendre vie ! Après un échec, votre disposition est conservée.</li></ol><p>Le pont couvre deux cases. Le trampoline déclenche toujours le même saut. Caisses et ponts peuvent porter des objets. Retouchez l’objet sélectionné pour annuler sa sélection. Pour récupérer un objet, glissez-le vers l’inventaire ou sélectionnez-le puis touchez Ranger.</p><p>Le défi change à minuit UTC pour tout le monde. Votre plan, vos essais et votre résultat sont enregistrés sur cet appareil. Le temps compte uniquement lorsque le jeu est visible. L’entraînement et les quatre niveaux tests sont indépendants du quotidien.</p><button>À moi de jouer</button></form></dialog>
+  <dialog id="catalogue"><form method="dialog"><h2>Entraînement</h2><p>Explorez librement le catalogue. Le défi quotidien garde sa progression.</p><label>Difficulté<select id="difficulty"><option value="all">Toutes</option><option value="easy">Facile</option><option value="intermediate">Intermédiaire</option><option value="hard">Difficile</option></select></label><label>Niveau<select id="catalogue-level"></select></label><button type="button" id="choose">Jouer ce niveau</button><button type="button" id="random">Au hasard</button><button type="button" id="back-daily">Défi quotidien</button><button type="button" id="back-history">Quatre niveaux tests</button><button>Fermer</button></form></dialog>`;
 
 const el = <T extends Element = HTMLElement>(id: string) => document.getElementById(id)! as unknown as T;
 const say = (message: string) => { el('message').textContent = message; };
@@ -60,6 +75,14 @@ function renderObjects() {
 }
 function refresh() {
   root.dataset.mode = mode;
+  root.dataset.activity = activity;
+  el('history-nav').hidden = activity !== 'history';
+  el('game-nav').hidden = activity === 'history';
+  el('timer-wrap').hidden = activity === 'history';
+  el('timer').textContent = timeLabel(session().elapsedMs);
+  root.querySelectorAll<HTMLButtonElement>('#game-nav button, #library').forEach(b => b.disabled = mode === 'running');
+  el('daily').setAttribute('aria-current', activity === 'daily' ? 'step' : 'false');
+  el('training').setAttribute('aria-current', activity === 'training' ? 'step' : 'false');
   el('attempts').textContent = String(session().attempts);
   el('actions').textContent = String(session().actions);
   el('phase').textContent = mode === 'edit' ? '● PRÉPARATION' : mode === 'running' ? '▶ SIMULATION' : mode === 'won' ? '✓ ÉVASION RÉUSSIE' : '↶ NOUVELLE IDÉE ?';
@@ -70,11 +93,12 @@ function refresh() {
   });
   el<HTMLButtonElement>('undo').disabled = mode !== 'edit' || session().history.length === 0;
   el<HTMLButtonElement>('return').disabled = mode !== 'edit' || !selected || !session().items.find(i => i.id === selected)?.position;
-  el<HTMLButtonElement>('reset').disabled = mode === 'running';
+  el<HTMLButtonElement>('reset').disabled = mode === 'running' || (activity === 'daily' && session().won);
   el<HTMLButtonElement>('help').disabled = mode === 'running';
-  el<HTMLButtonElement>('play').disabled = mode === 'running';
+  el<HTMLButtonElement>('play').disabled = mode === 'running' || (activity === 'daily' && session().won);
   el('play').innerHTML = mode === 'edit' ? '<span>▶</span> PLAY <small>Lancer le parcours</small>' : mode === 'running' ? '<span class="running-dot">●</span> EN ROUTE…' : '<span>↶</span> MODIFIER <small>Garder mon plan</small>';
-  el('next').hidden = mode !== 'won' || index === levels.length - 1;
+  if (activity === 'daily' && session().won) el('play').textContent = '✓ DÉFI TERMINÉ';
+  el('next').hidden = activity === 'daily' || mode !== 'won' || (activity === 'history' ? index === historicalLevels.length - 1 : index === trainingIndices().at(-1));
   el('outcome').hidden = mode === 'edit' || mode === 'running';
   const kinds = (['crate', 'bridge', 'spring'] as Kind[]).filter(kind => session().items.some(i => i.kind === kind));
   el('inventory').style.setProperty('--stock-groups', String(kinds.length));
@@ -88,14 +112,15 @@ function refresh() {
 }
 
 function loadLevel(i: number) {
-  cancelPointer(); index = i; mode = 'edit'; selected = null;
+  cancelPointer(); index = i; mode = 'edit'; selected = null; lastClock = performance.now();
   el('board').setAttribute('viewBox', `-16 64 ${columnsOf(level()) * 40 + 32} ${rowsOf(level()) * 40 - 40}`);
-  el('level-name').textContent = level().name;
-  el('level-subtitle').textContent = level().subtitle;
+  el('level-name').textContent = activity === 'daily' ? `Défi n° ${currentDay.number}` : level().name;
+  el('level-subtitle').textContent = activity === 'daily' ? `${currentDay.date} · UTC` : level().subtitle;
   el('terrain').innerHTML = level().platforms.map(p => `<g><rect x="${p.x * 40}" y="${p.y * 40}" width="${p.w * 40}" height="${p.h * 40}" fill="url(#earth)"/><path d="M${p.x * 40} ${p.y * 40 + 3}h${p.w * 40}" stroke="#87a57a" stroke-width="6"/><path d="M${p.x * 40} ${p.y * 40 + 8}h${p.w * 40}" stroke="#253a33" stroke-width="3"/></g>`).join('');
   const f = level().flag;
   el('flag').innerHTML = `<path d="M${f.x * 40 - 7} ${f.y * 40}v-47" stroke="#34493d" stroke-width="3"/><path class="flag-cloth" d="M${f.x * 40 - 5} ${f.y * 40 - 46}h24l-7 9 7 9h-24Z" fill="#e07a52"/><path d="M${f.x * 40 + 1} ${f.y * 40 - 38}l4 4 7-8" fill="none" stroke="#fff0cf" stroke-width="2"/><text x="${level().start.x * 40}" y="${level().start.y * 40 + 24}" class="start-label" text-anchor="middle">START</text>`;
   refresh(); positionHero(); say(level().hint);
+  if (activity === 'daily' && session().won) finish(simulate(level(),session().items).at(-1)!);
 }
 function markSelection() {
   const item = session().items.find(i => i.id === selected);
@@ -119,7 +144,7 @@ function select(id: string | null) {
 function commit(items: Item[]) {
   if (JSON.stringify(items) === JSON.stringify(session().items)) return;
   session().history.push(copyItems(session().items));
-  session().items = items; session().actions++;
+  session().items = items; session().actions++; persist();
   selected = null; refresh(); say('En place. Vous pouvez encore déplacer les objets, ou lancer PLAY.');
 }
 function drop(position: Position | null) {
@@ -133,12 +158,14 @@ function edit() {
   mode = 'edit'; selected = null; refresh(); positionHero(); say('Votre plan est conservé. Ajustez-le, puis relancez PLAY.');
 }
 function finish(frame: Frame) {
+  clock();
   mode = frame.status === 'won' ? 'won' : 'lost';
   if (mode === 'won') session().won = true;
+  persist();
   el('outcome-icon').textContent = mode === 'won' ? '✦' : '↶';
   el('outcome-title').textContent = mode === 'won' ? 'La voie est libre !' : 'Presque… On ajuste ?';
-  el('outcome-message').textContent = frame.reason;
-  refresh(); positionHero(frame); say(mode === 'won' ? 'Évasion réussie ! Rejouez votre plan ou explorez un autre niveau.' : 'Votre disposition est intacte. Touchez MODIFIER pour réessayer.');
+  el('outcome-message').textContent = activity === 'daily' && mode === 'won' ? `${session().attempts} essais · ${timeLabel(session().elapsedMs)} de temps actif. À demain !` : frame.reason;
+  refresh(); positionHero(frame); say(mode === 'won' ? (activity === 'daily' ? 'Résultat enregistré. À demain, ou explorez l’entraînement !' : 'Évasion réussie ! Rejouez votre plan ou explorez un autre niveau.') : 'Votre disposition est intacte. Touchez MODIFIER pour réessayer.');
 }
 function tick(time: number) {
   if (mode !== 'running') return;
@@ -164,7 +191,7 @@ function play() {
   if (mode === 'running') return;
   if (mode !== 'edit') { edit(); return; }
   cancelPointer(); selected = null;
-  session().attempts++; mode = 'running';
+  session().attempts++; mode = 'running'; persist();
   trace = simulate(level(), copyItems(session().items)); frameIndex = 0; accumulator = 0; previousTime = 0;
   refresh(); say('Il avance tout seul. Regardez votre plan prendre vie.');
   animation = requestAnimationFrame(tick);
@@ -182,8 +209,17 @@ root.addEventListener('click', event => {
     return;
   }
   switch (button.id) {
+    case 'library': case 'training': fillCatalogue(); el<HTMLDialogElement>('catalogue').showModal(); break;
+    case 'daily': case 'back-daily': switchActivity('daily'); break;
+    case 'historical': case 'back-history': switchActivity('history'); break;
+    case 'choose': switchActivity('training',Number(el<HTMLSelectElement>('catalogue-level').value)); break;
+    case 'random': {
+      const options = [...el<HTMLSelectElement>('catalogue-level').options];
+      if (options.length) switchActivity('training',Number(options[Math.floor(Math.random()*options.length)]!.value));
+      break;
+    }
     case 'play': play(); break;
-    case 'next': loadLevel(index + 1); break;
+    case 'next': loadLevel(activity === 'history' ? index + 1 : trainingIndices()[trainingIndices().indexOf(index)+1]!); break;
     case 'help': el<HTMLDialogElement>('rules').showModal(); break;
     case 'return': drop(null); break;
     case 'reset':
@@ -193,7 +229,7 @@ root.addEventListener('click', event => {
     case 'undo': {
       cancelPointer();
       const previous = session().history.pop();
-      if (previous) { session().items = previous; session().actions++; selected = null; refresh(); say('Dernier placement annulé.'); }
+      if (previous) { session().items = previous; session().actions++; persist(); selected = null; refresh(); say('Dernier placement annulé.'); }
       break;
     }
   }
@@ -316,4 +352,43 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden && mode === 'running') animation = requestAnimationFrame(tick);
 });
 root.addEventListener('contextmenu', event => event.preventDefault());
+function persist() {
+  if (activity !== 'daily') return;
+  try { localStorage.setItem(storageKey(currentDay.date,currentDay.entry.id),JSON.stringify({...dailyProgress,history:dailyProgress.history.slice(-50)})); }
+  catch { storageFailed = true; }
+}
+function clock() {
+  const now = performance.now();
+  if (clockVisible && !session().won) session().elapsedMs += Math.max(0,Math.round(now-lastClock));
+  lastClock = now;
+  el('timer').textContent = timeLabel(session().elapsedMs);
+}
+function checkDay() {
+  const next = challenge(Date.now(),catalogue);
+  if (next.date === currentDay.date) return;
+  persist(); currentDay = next; dailyProgress = readDaily();
+  if (activity === 'daily') {
+    cancelAnimationFrame(animation); loadLevel(0);
+    say('Nouveau jour UTC : un nouveau défi vous attend.');
+  }
+}
+function switchActivity(next: typeof activity, i = 0) {
+  clock(); persist(); checkDay(); el<HTMLDialogElement>('catalogue').close();
+  activity = next; loadLevel(i);
+}
+function trainingIndices() {
+  const filter = el<HTMLSelectElement>('difficulty').value;
+  return catalogue.flatMap((e,i)=>filter === 'all' || e.difficulty === filter ? [i+historicalLevels.length] : []);
+}
+function fillCatalogue() {
+  const filter = el<HTMLSelectElement>('difficulty').value;
+  el('catalogue-level').innerHTML = catalogue.map((e,i) => ({e,i})).filter(({e}) => filter === 'all' || e.difficulty === filter)
+    .map(({e,i}) => `<option value="${i+historicalLevels.length}">${e.level.name} · ${e.level.subtitle}</option>`).join('');
+  const empty = el<HTMLSelectElement>('catalogue-level').options.length === 0;
+  el<HTMLButtonElement>('choose').disabled = empty; el<HTMLButtonElement>('random').disabled = empty;
+}
+el('difficulty').addEventListener('change',fillCatalogue);
+window.addEventListener('pagehide',() => { clock(); persist(); });
+document.addEventListener('visibilitychange',() => { clock(); clockVisible = !document.hidden; persist(); if (!document.hidden) checkDay(); });
+setInterval(() => { checkDay(); clock(); persist(); if (storageFailed) { say('Sauvegarde locale indisponible : gardez cette page ouverte.'); storageFailed = false; } },1000);
 loadLevel(0);

@@ -18,7 +18,9 @@ personnage autonome rejoindre le drapeau. Le concept du premier prototype est va
 le 17 décembre 2026. Le niveau 4 et sa difficulté sont ensuite validés sur iPhone.
 La troisième itération, le 19 décembre, conserve strictement les quatre niveaux
 et améliore uniquement la manipulation : glissement continu et placement par deux
-touchers, sans destinations suggérées. Aucun système quotidien ajouté. Voir le [périmètre du prototype](daily-escape-prototype.md).
+touchers, sans destinations suggérées. Ces gestes sont ensuite validés sur iPhone
+par l’utilisateur. L’étape du 24 décembre ajoute un catalogue précalculé, un défi
+quotidien UTC et un entraînement indépendant ; voir le [guide quotidien](daily-escape-daily.md). Voir le [périmètre du prototype](daily-escape-prototype.md).
 
 ### Daily Impossible — en pause
 

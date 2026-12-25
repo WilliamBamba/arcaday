@@ -99,3 +99,9 @@ dialog button { width: 100%; min-height: 48px; background: #2f493e; color: #fff0
 /* The drag layer also follows the finger between inventory and terrain. */
 #ghost { position: fixed; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 20; }
 .object.dragging { opacity: 0; }
+
+#library { min-height: 28px; background: transparent; }
+#catalogue label { display: block; font-size: 13px; margin: 12px 0; }
+#catalogue select { display: block; width: 100%; min-height: 44px; margin-top: 5px; font: inherit; color: inherit; background: #f2e9d4; }
+#catalogue button { margin-top: 8px; }
+#timer { font-size: 14px; }
