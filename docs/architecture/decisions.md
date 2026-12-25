@@ -221,6 +221,54 @@ Registre initial établi le **8 novembre 2026** à partir d’[AGENTS.md](../../
 - **Conséquences** : pas de synchronisation, de protection anti-triche ou d'horloge serveur. Le temps monotone compte uniquement la page visible, sauvegardé chaque seconde et aux transitions. Stockage refusé = jeu maintenu avec avertissement. Code et calendrier d'un onglet ancien ne sont pas automatiquement mis à jour. Pas de service worker, compte ou infrastructure supplémentaire.
 - **Références** : [guide et limites](../daily-escape-daily.md), `data/escape/catalogue-audit.json` pour les mesures du lot exact. Remplace les exclusions de génération/quotidien/persistance d'ADR-019 à ADR-021, sans modifier leur gameplay.
 
+## ADR-024 — Laboratoire V2 isolé et noyau d'interactions déterministe
+
+- **Statut** : implémenté dans la branche V2 ; validation iPhone à effectuer.
+- **Contexte** : variété V1 insuffisante selon l'utilisateur ; enrichir les objets et
+  parcours sans casser le quotidien ni les quatre historiques.
+- **Décision** : page statique `/escape-v2.html`, modules `src/escape/v2`, accès depuis
+  l'entraînement V1. Réutiliser sprites, CSS de base et gestes ; garder le moteur V1
+  et son catalogue inchangés. Aucun service ou dépendance supplémentaire.
+- **Interactions** : volumes simples, pas fixe 60 Hz ; bois poussé, métal non poussé,
+  charges laissées en place puis gravité ; pont sans deux ancrages tombe et se brise
+  sur contact incomplet. Plaques évaluées par blocs, portes temporaires, dangers
+  déterministes. Inverseur avec verrou de sortie de zone ; entrée utilisable une
+  fois par simulation, sortie fixe, sens conservé, vitesse verticale annulée.
+- **Compromis** : pas de train de caisses, rotation, friction ou téléportation des
+  blocs. Limite de 1 800 images et échec hors terrain ; boucle traitée comme échec.
+  Ordre de calcul explicite, partagé par animation et solveur. Règles détaillées
+  dans [le contrat V2](../daily-escape-v2.md).
+- **Ergonomie** : silhouettes touchées prioritaires, tolérance extérieure 6 px,
+  pas de menu ni grandes zones invisibles. Déplacer un support range transitivement
+  ses dépendants invalides ; une annulation restaure la transaction entière.
+  Disposition V2 compacte et zones sûres iOS, deux gestes conservés.
+- **Conséquences** : V2 indépendante, sans persistance intersession ni quotidien ;
+  ne pas migrer V1 avant validation humaine. Pas de direction artistique finale.
+
+## ADR-025 — Références V2 certifiées et exploration contrôlée
+
+- **Statut** : dix références implémentées et certifiées ; qualité humaine à valider.
+- **Contexte** : les nouveaux états dynamiques élargissent les possibilités, mais
+  rendent une génération universelle coûteuse et une solution unique insuffisante.
+- **Décision** : sélectionner des familles et des chaînes souhaitées, explorer de
+  façon reproductible, puis certifier chaque référence sans élagage de pertinence.
+  DFS dédupliquée sur configurations spatiales, supports puis objets non porteurs,
+  copies identiques équivalentes. Tous les sous-inventaires sont simulés.
+- **Nécessité** : aucun gagnant dans chaque classe d'omission après recherche complète ;
+  les tests résolvent aussi les inventaires réduits indépendamment, tous placements
+  autorisés. Une recherche interrompue n'est jamais déclarée unique/impossible.
+- **Livraison** : dix niveaux, 34 067 configurations, projection publique sans preuves.
+  Les audits/solutions restent dans `data/escape/v2` et les outils hors bundle.
+  Le coût est borné par budget, pas par une heuristique cachant des alternatives.
+- **Qualité** : compter choix perdants, stock et événements aide la comparaison ;
+  cela ne prouve ni plaisir, ni concurrence des usages, ni difficulté ressentie.
+  Deux introductions sont volontairement simples ; plusieurs références combinent
+  trois à cinq objets. Les variantes d'une même chaîne restent identifiées comme
+  telles, sans prétendre être dix concepts entièrement indépendants.
+- **Conséquences** : pas de remplacement automatique du quotidien V1, pas de quantité
+  artificielle. Enrichir les familles après les retours sur iPhone, conserver les
+  certificats et recalculer dès qu'une règle physique ou un terrain change.
+
 ## Orientations et choix encore à confirmer
 
 - Architecture au-delà du prototype statique, hébergement public et distribution iOS/Android.

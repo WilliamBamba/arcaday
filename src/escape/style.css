@@ -105,3 +105,5 @@ dialog button { width: 100%; min-height: 48px; background: #2f493e; color: #fff0
 #catalogue select { display: block; width: 100%; min-height: 44px; margin-top: 5px; font: inherit; color: inherit; background: #f2e9d4; }
 #catalogue button { margin-top: 8px; }
 #timer { font-size: 14px; }
+
+.v2-link { display:block; margin-top:16px; padding:12px; color:inherit; font-weight:700; font-size:14px; }

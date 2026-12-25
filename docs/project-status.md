@@ -1,10 +1,51 @@
 # Arcaday — mémoire du projet
 
-État consolidé le **25 décembre 2026 (UTC)** pour le catalogue et le mode quotidien Daily Escape.
+État consolidé pour le laboratoire **Daily Escape V2**, après le catalogue quotidien V1.
 Commencer par la section 0, puis vérifier Git, la PR et `release.json`.
 **Vérifié** désigne les observations des outils ; **rapporté** les confirmations utilisateur.
 
-## 0. Priorité actuelle — Daily Escape quotidien
+## 0. Priorité actuelle — Daily Escape V2 expérimental
+
+- **Rapporté par l'utilisateur :** le gameplay V1 fonctionne sur iPhone, mais les
+  parcours générés sont trop similaires. La V2 vise les objets multifonctions,
+  les retours, les étages et les réactions en chaîne. La sélection d'objets proches
+  doit être améliorée ; ne pas assimiler l'ancienne validation à celle de la V2.
+- Branche dédiée `feat/daily-escape-v2`, issue de `feat/daily-escape-daily`.
+  PR #11 et #12 revérifiées ouvertes, en brouillon, non fusionnées avant le travail.
+  Aucune fusion ou modification d'infrastructure autorisée ni réalisée.
+- Accès : **Entraînement → Laboratoire V2**, `/escape-v2.html`. Le quotidien V1,
+  ses 76 niveaux, les quatre historiques et Daily Impossible sont préservés.
+  Plans V2 gardés pendant la session, sans sauvegarde intersession ni quotidien V2.
+- Implémenté : bois poussable, métal, pont, trampoline, inverseur, entrée de
+  téléporteur et sortie fixe ; plaques/portes, pics, lasers et tourelles déterministes.
+  Chutes de charges, supports perdus, destruction, retour et enchaînements.
+  Téléportation des caisses reportée ; une caisse poussée à la fois, sans train de blocs.
+- Ergonomie V2 isolée : terrain plus grand, entête compact, inventaire jusqu'à deux
+  rangées, sélection sur les silhouettes puis tolérance 6 px ; gestes conservés.
+  Retirer un support range ses dépendants invalides, une annulation restaure tout.
+- Dix références sélectionnées et **certifiées uniques**, tous les exemplaires
+  indispensables. 34 067 configurations ; environ 11,6 s de certification sur la
+  machine de développement (charge variable). Les inventaires réduits sont aussi
+  résolus indépendamment dans les tests. Les niveaux 4 et 9 utilisent une caisse
+  poussée, un outil qui retombe et un retour. Le niveau 10 combine cinq objets.
+- Solveur et animation utilisent le même noyau V2 à 60 Hz. Recherche interrompue =
+  `incomplete`. Boucles/parcours dépassant 30 s = échec selon la règle du jeu.
+  Aucun solveur, témoin ou audit dans les ressources publiées.
+- Commandes : `npm run escape:v2:certify` pour les références ;
+  `npm run escape:v2:explore` pour la recherche reproductible par familles.
+  Le générateur V2 est un outil de recherche, pas une promesse de catalogue massif
+  ou de qualité automatique. Les choix humains et la recertification restent requis.
+- Vérifications de développement : types/build et 147 tests unitaires réussis ;
+  résultats finaux Chromium/WebKit, SHA, PR et publication à lire dans la livraison.
+  La procédure de publication impose une nouvelle validation dans l'archive du commit.
+- **Prochaine action :** tester les dix références sur iPhone, notamment la sélection
+  pont/bloc/outil, la compréhension des charges qui tombent, la cadence des tirs,
+  la difficulté et la variété. Ne pas remplacer le quotidien V1 avant ces retours.
+- Documentation : [règles V2](daily-escape-v2.md), [bilan V2](daily-escape-v2-report.md),
+  ADR-024/025. Les pistes exclues (rampes, miroirs, propulseurs, bascules, ascenseurs,
+  plateformes mobiles, protection, 3D, social/comptes/monétisation) restent reportées.
+
+## État V1 conservé — Daily Escape quotidien
 
 ### Validation produit et périmètre
 
@@ -174,15 +215,15 @@ Ni persistance intersession ni chronométrage produit ne sont livrés.
 
 ## 7. Roadmap
 
-1. Valider le catalogue généré et le quotidien sur iPhone (voir section 0).
-2. Ajuster le générateur et les estimations de difficulté à partir de ces observations.
+1. Valider les dix références V2 et leur ergonomie sur iPhone (voir section 0).
+2. Améliorer la grammaire V2 à partir des retours, sans remplacer le quotidien V1.
 3. Préserver les travaux Daily Impossible en pause ; aucune fusion automatique.
 4. Comptes, classements, backend et distribution native restent hors périmètre.
 
 ## 8. Prochaine action exacte
 
-- Vérifier la branche `feat/daily-escape-daily`, sa revue et la révision servie.
-- Jouer le quotidien et plusieurs niveaux générés de chaque catégorie sur iPhone.
+- Vérifier la branche `feat/daily-escape-v2`, sa revue et la révision servie.
+- Jouer le laboratoire V2, les références avancées et les jonctions tactiles sur iPhone.
 - Conserver les branches des PR #10 et #11, ainsi que les quatre niveaux historiques.
 - Toute correction publiée suit `ops/README.md`, sans modification d'infrastructure.
 

@@ -15,7 +15,9 @@
     "test:e2e": "playwright test",
     "check": "npm run typecheck && npm test && npm run build",
     "escape:generate": "node scripts/escape/run.mjs",
-    "test:e2e:webkit": "playwright test --config=playwright.escape-webkit.config.ts"
+    "test:e2e:webkit": "playwright test --config=playwright.escape-webkit.config.ts",
+    "escape:v2:certify": "node scripts/escape/v2/run.mjs",
+    "escape:v2:explore": "MODE=explore node scripts/escape/v2/run.mjs"
   },
   "dependencies": {
     "phaser": "3.90.0"

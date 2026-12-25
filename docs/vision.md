@@ -22,6 +22,14 @@ touchers, sans destinations suggérées. Ces gestes sont ensuite validés sur iP
 par l’utilisateur. L’étape du 24 décembre ajoute un catalogue précalculé, un défi
 quotidien UTC et un entraînement indépendant ; voir le [guide quotidien](daily-escape-daily.md). Voir le [périmètre du prototype](daily-escape-prototype.md).
 
+La V2 expérimentale étend cette préparation à une **succession d'interactions** :
+objets multifonctions, caisses poussées, dangers, mécanismes, retours et téléportation.
+Un niveau doit avoir une configuration gagnante unique et chaque objet doit être
+indispensable, mais ces preuves ne remplacent pas la qualité de l'énigme. Les usages
+concurrents et les réactions en chaîne priment sur l'allongement du parcours.
+Dix références V2 sont accessibles dans un laboratoire d'entraînement séparé ;
+le quotidien V1 n'est pas remplacé. Voir les [règles et limites V2](daily-escape-v2.md).
+
 ### Daily Impossible — en pause
 
 Les travaux existants sont conservés ; la priorité de développement passe au
