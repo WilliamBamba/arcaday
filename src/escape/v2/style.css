@@ -1,0 +1,22 @@
+#escape.v2 { max-width:500px; gap:6px; padding: max(6px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom)); }
+.v2 .brand { min-height:32px; font-size:11px; }
+.v2 #help { width:34px;height:34px;font-size:16px; }
+.v2 .level-heading { min-height:40px; }
+.v2 .level-heading label { min-width:0;font-size:9px; }
+.v2 select { display:block; max-width:230px; width:100%; min-height:32px; border:1px solid #b4bda1; background:transparent; color:inherit; font-weight:700; }
+.v2 .stage { min-height:100px;border-radius:8px; }
+.v2 .stage-label { top:7px;left:8px;right:8px; font-size:7px; }
+.v2 #board { inset:20px 0 0;height:calc(100% - 20px); }
+.v2 #message { font-size:10px; height:28px;flex-basis:28px;min-height:28px;line-height:1.3; }
+.v2 .tool { min-height:46px;padding:3px; }
+.v2 .tool svg { width:28px;height:32px; }
+.v2 .tool span { font-size:10px; }
+.v2 #inventory { gap:4px; }
+.v2 .toolbox-heading button { min-height:30px; }
+.v2 .launch-row button { min-height:48px; }
+.v2 #next { flex:0 0 42px; }
+.v2 #theme { max-width:70%;text-align:right; }
+.v2 .object { pointer-events:none; }
+.v2 .object.selected .object-hit { stroke-width:2;fill:#79b39925; }
+.mechanism-label { font:700 10px monospace;fill:#654a57;text-anchor:middle; }
+@media (max-height:610px) { .v2 .brand {min-height:26px}.v2 #help{height:28px}.v2 .tool{min-height:38px}.v2 .launch-row button{min-height:42px} }
