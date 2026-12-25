@@ -1,0 +1,4541 @@
+[
+  {
+    "id": "escape-v1-1",
+    "seed": 1,
+    "difficulty": "easy",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 001",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 9
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-21",
+    "seed": 21,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 002",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "w": 3,
+          "h": 4
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 1,
+          "h": 6
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 5
+      },
+      "items": [
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-68",
+    "seed": 68,
+    "difficulty": "hard",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 003",
+      "subtitle": "DIFFICILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 6
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "h": 5
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "crate-2",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-69",
+    "seed": 69,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 004",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "h": 3
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "w": 1,
+          "h": 5
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "crate-2",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-82",
+    "seed": 82,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 005",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 2,
+          "h": 5
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-95",
+    "seed": 95,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 006",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 3,
+          "h": 4
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 1,
+          "h": 6
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 5
+      },
+      "items": [
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-110",
+    "seed": 110,
+    "difficulty": "easy",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 007",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 4
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 7
+      },
+      "items": [
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-123",
+    "seed": 123,
+    "difficulty": "easy",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 008",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "w": 3,
+          "h": 5
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 4
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 7
+      },
+      "items": [
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-127",
+    "seed": 127,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 009",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "h": 2
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 8
+      },
+      "items": [
+        {
+          "id": "crate-2",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-133",
+    "seed": 133,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 010",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 8
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-150",
+    "seed": 150,
+    "difficulty": "easy",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 011",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "h": 3
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "h": 5
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 4
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "w": 2,
+          "h": 1
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 7
+      },
+      "items": [
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-208",
+    "seed": 208,
+    "difficulty": "easy",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 012",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 7
+      },
+      "items": [
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-221",
+    "seed": 221,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 013",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 5
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 2,
+          "h": 7
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 4
+      },
+      "items": [
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-232",
+    "seed": 232,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 014",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "w": 1,
+          "h": 5
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "crate-2",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-258",
+    "seed": 258,
+    "difficulty": "easy",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 015",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "h": 3
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "w": 1,
+          "h": 5
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-270",
+    "seed": 270,
+    "difficulty": "easy",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 016",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "h": 3
+        },
+        {
+          "x": 4,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 3,
+          "h": 5
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-278",
+    "seed": 278,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 017",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 3,
+          "h": 5
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 1,
+          "h": 7
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 4
+      },
+      "items": [
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-286",
+    "seed": 286,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 018",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 3,
+          "h": 4
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 8
+      },
+      "items": [
+        {
+          "id": "crate-2",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-294",
+    "seed": 294,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 019",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "h": 3
+        },
+        {
+          "x": 4,
+          "y": 9,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "h": 5
+        },
+        {
+          "x": 9,
+          "y": 4,
+          "w": 1,
+          "h": 7
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 4
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-298",
+    "seed": 298,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 020",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 9,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 1,
+          "h": 5
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-321",
+    "seed": 321,
+    "difficulty": "easy",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 021",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 8
+      },
+      "items": [
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-332",
+    "seed": 332,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 022",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 1,
+          "h": 5
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 1,
+          "h": 6
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "w": 1,
+          "h": 5
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-335",
+    "seed": 335,
+    "difficulty": "easy",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 023",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 9,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 8
+      },
+      "items": [
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-336",
+    "seed": 336,
+    "difficulty": "easy",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 024",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 7
+      },
+      "items": [
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-343",
+    "seed": 343,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 025",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 4,
+          "y": 9,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 1,
+          "h": 5
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-355",
+    "seed": 355,
+    "difficulty": "easy",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 026",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 4
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 7
+      },
+      "items": [
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-358",
+    "seed": 358,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 027",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "h": 3
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 3,
+          "h": 3
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 8
+      },
+      "items": [
+        {
+          "id": "crate-2",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-359",
+    "seed": 359,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 028",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 5
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 1,
+          "h": 6
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 5
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-361",
+    "seed": 361,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 029",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 1,
+          "h": 6
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 5
+      },
+      "items": [
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-365",
+    "seed": 365,
+    "difficulty": "easy",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 030",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 9
+      },
+      "items": [
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-380",
+    "seed": 380,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 031",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 9,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 8
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-391",
+    "seed": 391,
+    "difficulty": "easy",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 032",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 8
+      },
+      "items": [
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-394",
+    "seed": 394,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 033",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 7
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-406",
+    "seed": 406,
+    "difficulty": "easy",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 034",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "h": 5
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-408",
+    "seed": 408,
+    "difficulty": "easy",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 035",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 5
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "h": 5
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-464",
+    "seed": 464,
+    "difficulty": "easy",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 036",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 8
+      },
+      "items": [
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-483",
+    "seed": 483,
+    "difficulty": "easy",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 037",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 7
+      },
+      "items": [
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-498",
+    "seed": 498,
+    "difficulty": "hard",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 038",
+      "subtitle": "DIFFICILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "w": 1,
+          "h": 5
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "h": 6
+        },
+        {
+          "x": 9,
+          "y": 4,
+          "w": 1,
+          "h": 7
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 4
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "crate-2",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-508",
+    "seed": 508,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 039",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "h": 3
+        },
+        {
+          "x": 4,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 1,
+          "h": 6
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 5
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-515",
+    "seed": 515,
+    "difficulty": "hard",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 040",
+      "subtitle": "DIFFICILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 6
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 1,
+          "h": 5
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "crate-2",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-516",
+    "seed": 516,
+    "difficulty": "easy",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 041",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 8
+      },
+      "items": [
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-518",
+    "seed": 518,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 042",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "h": 5
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-526",
+    "seed": 526,
+    "difficulty": "easy",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 043",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 3,
+          "h": 4
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 7
+      },
+      "items": [
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-527",
+    "seed": 527,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 044",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 5
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 2,
+          "h": 5
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-557",
+    "seed": 557,
+    "difficulty": "easy",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 045",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 2,
+          "y": 8,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 1,
+          "h": 5
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-562",
+    "seed": 562,
+    "difficulty": "hard",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 046",
+      "subtitle": "DIFFICILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 2,
+          "h": 7
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 4
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "crate-2",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-587",
+    "seed": 587,
+    "difficulty": "easy",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 047",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 3,
+          "h": 4
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 7
+      },
+      "items": [
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-599",
+    "seed": 599,
+    "difficulty": "easy",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 048",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 7
+      },
+      "items": [
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-600",
+    "seed": 600,
+    "difficulty": "easy",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 049",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 2,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "h": 5
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-604",
+    "seed": 604,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 050",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 4
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 7
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "crate-2",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-634",
+    "seed": 634,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 051",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "w": 3,
+          "h": 5
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 1,
+          "h": 7
+        },
+        {
+          "x": 9,
+          "y": 4,
+          "w": 1,
+          "h": 7
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 4
+      },
+      "items": [
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-643",
+    "seed": 643,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 052",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "h": 3
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "h": 6
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 5
+      },
+      "items": [
+        {
+          "id": "crate-2",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-655",
+    "seed": 655,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 053",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "w": 3,
+          "h": 5
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 2,
+          "h": 4
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 1,
+          "h": 7
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 4
+      },
+      "items": [
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-664",
+    "seed": 664,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 054",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "h": 3
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 7
+      },
+      "items": [
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-682",
+    "seed": 682,
+    "difficulty": "easy",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 055",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 4
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 7
+      },
+      "items": [
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-690",
+    "seed": 690,
+    "difficulty": "easy",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 056",
+      "subtitle": "FACILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 4
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 7
+      },
+      "items": [
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-707",
+    "seed": 707,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 057",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 1,
+          "h": 5
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-740",
+    "seed": 740,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 058",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 1,
+          "h": 6
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 1,
+          "h": 6
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 5
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-847",
+    "seed": 847,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 059",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 9,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "h": 5
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-850",
+    "seed": 850,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 060",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 4
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 2,
+          "h": 6
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 5
+      },
+      "items": [
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-861",
+    "seed": 861,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 061",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 3,
+          "h": 6
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 5
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-889",
+    "seed": 889,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 062",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 3,
+          "h": 5
+        },
+        {
+          "x": 9,
+          "y": 4,
+          "w": 1,
+          "h": 7
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 4
+      },
+      "items": [
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-894",
+    "seed": 894,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 063",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "h": 3
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 3,
+          "h": 5
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "crate-2",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-898",
+    "seed": 898,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 064",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "h": 2
+        },
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "w": 1,
+          "h": 5
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-905",
+    "seed": 905,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 9,
+      "rows": 11,
+      "name": "Évasion 065",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 3,
+          "h": 4
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 1,
+          "h": 5
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 8.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-933",
+    "seed": 933,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 066",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 8
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "crate-2",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-990",
+    "seed": 990,
+    "difficulty": "hard",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 067",
+      "subtitle": "DIFFICILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 5,
+          "y": 8,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 7
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "crate-2",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-996",
+    "seed": 996,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 068",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 1,
+          "h": 5
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "h": 5
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "w": 1,
+          "h": 6
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 5
+      },
+      "items": [
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-1090",
+    "seed": 1090,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 069",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 7
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-1093",
+    "seed": 1093,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 070",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 2,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "h": 5
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-1178",
+    "seed": 1178,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 071",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 8
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-1207",
+    "seed": 1207,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 072",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "h": 3
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 1,
+          "h": 5
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "crate-2",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-1223",
+    "seed": 1223,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 073",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "x": 3,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 4
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 1,
+          "h": 7
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 4
+      },
+      "items": [
+        {
+          "id": "crate-2",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-1236",
+    "seed": 1236,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 074",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 3
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 9,
+          "y": 8,
+          "w": 1,
+          "h": 3
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 8
+      },
+      "items": [
+        {
+          "id": "crate-1",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "crate-2",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-1239",
+    "seed": 1239,
+    "difficulty": "intermediate",
+    "level": {
+      "columns": 8,
+      "rows": 11,
+      "name": "Évasion 075",
+      "subtitle": "INTERMÉDIAIRE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 2
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 9
+      },
+      "items": [
+        {
+          "id": "crate-2",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "escape-v1-1482",
+    "seed": 1482,
+    "difficulty": "hard",
+    "level": {
+      "columns": 10,
+      "rows": 11,
+      "name": "Évasion 076",
+      "subtitle": "DIFFICILE",
+      "hint": "Observez les appuis et préparez votre parcours.",
+      "platforms": [
+        {
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "w": 1,
+          "h": 5
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 9
+      },
+      "flag": {
+        "x": 9.5,
+        "y": 6
+      },
+      "items": [
+        {
+          "id": "crate-2",
+          "kind": "crate",
+          "position": null
+        },
+        {
+          "id": "bridge-1",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "bridge-2",
+          "kind": "bridge",
+          "position": null
+        },
+        {
+          "id": "spring-1",
+          "kind": "spring",
+          "position": null
+        },
+        {
+          "id": "spring-2",
+          "kind": "spring",
+          "position": null
+        }
+      ]
+    }
+  }
+]

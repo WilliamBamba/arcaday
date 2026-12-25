@@ -46,7 +46,7 @@ async function solve(page: Page, index: number) {
   for (const [id, p] of solutions[index]!) await put(page, id, p.col, p.row);
 }
 
-test.beforeEach(async ({ page }) => { await page.goto('/escape.html'); });
+test.beforeEach(async ({ page }) => { await page.goto('/escape.html?mode=history'); });
 
 for (const index of [0, 1, 2, 3]) test(`level ${index + 1} is solvable with direct dragging and PLAY`, async ({ page }) => {
   await solve(page, index);
@@ -201,7 +201,7 @@ test('four levels, inventory and PLAY remain visible on small portrait screens',
     const dimensions = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight }));
     expect(dimensions.width).toBeLessThanOrEqual(viewport.width);
     expect(dimensions.height).toBeLessThanOrEqual(viewport.height);
-    for (const selector of ['#board', '#inventory', '#play', '.levels']) {
+    for (const selector of ['#board', '#inventory', '#play', '.levels:visible']) {
       const box = (await page.locator(selector).boundingBox())!;
       expect(box.y).toBeGreaterThanOrEqual(0); expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
     }

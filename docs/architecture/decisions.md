@@ -192,7 +192,7 @@ Registre initial établi le **8 novembre 2026** à partir d’[AGENTS.md](../../
 ## ADR-021 — Deux gestes de placement sans modification du gameplay
 
 - **Date** : 2026-12-19.
-- **Statut** : demandé et implémenté ; confort des nouveaux gestes à confirmer sur iPhone.
+- **Statut** : implémenté ; ergonomie validée sur iPhone selon l’utilisateur lors de la demande du 24 décembre.
 - **Contexte** : niveau 4 et difficulté validés sur appareil réel, mais glisser-déposer inconfortable. Niveaux, solutions, règles et simulation explicitement gelés pour cette itération.
 - **Décision** : aperçu SVG dans une couche couvrant l’écran, créé une fois par glissement et déplacé directement en coordonnées continues. Aucun arrondi pendant le mouvement ; grille invisible appliquée au relâchement. Point de saisie conservé, sans décalage ajouté. Retour de 160 ms après refus, interrompable et désactivé si réduction des animations.
 - **Deux touchers** : sélection d’un exemplaire puis toucher du terrain pour positionner son centre. Retoucher la sélection annule ; un seuil de 7 px CSS distingue glissement et toucher sans délai de maintien. Un appui sur un autre objet pendant une sélection est une tentative de placement, permettant d’utiliser les appuis. Aucun indice de destination, mode, confirmation ou validation différente.
@@ -209,11 +209,23 @@ Registre initial établi le **8 novembre 2026** à partir d’[AGENTS.md](../../
 - **Nécessité** : une solution unique utilisant tout le stock, dans une recherche couvrant aussi les sous-inventaires, prouve qu'aucun objet ni chaîne d'appuis ne peut simplement être retiré en conservant une victoire valide.
 - **Limites** : preuve liée à la grille et aux règles actuelles, dépendances assemblables sans cycle. Le budget borne les simulations, pas une promesse de temps universel. Le solveur reste dans `scripts/escape`, hors du graphe du build navigateur.
 
+## ADR-023 — Catalogue précalculé, quotidien UTC et entraînement séparé
+
+- **Date** : 2026-12-24.
+- **Statut** : implémenté pour une première version statique ; calibration humaine des niveaux générés à effectuer.
+- **Contexte** : concept, difficulté du niveau 4 et gestes désormais validés sur iPhone selon l'utilisateur. Livrer un rendez-vous autonome sans backend ni générateur coûteux sur téléphone.
+- **Décision** : générer des profils de terrain déterministes, réduire l'inventaire à partir d'un témoin gagnant, puis prouver l'unicité sur l'inventaire final. Écarter recherches incomplètes, puzzles triviaux, doublons de silhouette ou de disposition gagnante ; plafonner la part des difficultés les plus simples. Conserver un rapport et les solutions dans `data/escape`, distribuer seulement la projection publique du catalogue.
+- **Qualité** : score heuristique basé sur objets nécessaires, dépendances, configurations légales perdantes et complexité du parcours. Ne pas assimiler coût de recherche, unicité et difficulté ressentie ; ne pas remplir artificiellement un objectif de quantité.
+- **Quotidien** : jour UTC depuis le 24 décembre 2026, catalogue v1 figé et cyclique. Date, numéro, essais, temps actif et résultat ; sauvegarde locale validée par les mêmes règles de placement. Résultat figé après victoire. Au changement de jour, interrompre l'ancien défi et ouvrir le nouveau. Une extension future devra préserver les anciennes affectations plutôt que modifier le modulo v1.
+- **Entraînement** : filtre, choix et tirage aléatoire sur le catalogue ; compteurs et plans indépendants, non persistés. Les quatre niveaux historiques restent accessibles pour régression. Gestes et règles inchangés.
+- **Conséquences** : pas de synchronisation, de protection anti-triche ou d'horloge serveur. Le temps monotone compte uniquement la page visible, sauvegardé chaque seconde et aux transitions. Stockage refusé = jeu maintenu avec avertissement. Code et calendrier d'un onglet ancien ne sont pas automatiquement mis à jour. Pas de service worker, compte ou infrastructure supplémentaire.
+- **Références** : [guide et limites](../daily-escape-daily.md), `data/escape/catalogue-audit.json` pour les mesures du lot exact. Remplace les exclusions de génération/quotidien/persistance d'ADR-019 à ADR-021, sans modifier leur gameplay.
+
 ## Orientations et choix encore à confirmer
 
 - Architecture au-delà du prototype statique, hébergement public et distribution iOS/Android.
 - Audit de l’isolation des identifiants GitHub et des protections de branche ; le workflow App est opérationnel.
 - Organisation des agents de test et de revue, couverture de tests et futurs contrôles de livraison.
-- Détails des classements, séries et partage, ainsi que les règles calendaires des défis quotidiens.
+- Détails des classements, séries et partage, et leur intégration éventuelle. Le calendrier Daily Escape v1 est fixé par ADR-023.
 
 Ces sujets ne sont pas des décisions techniques adoptées. À chaque arbitrage explicite, ajouter une décision avec contexte, justification et conséquences ; conserver les identifiants existants et marquer les décisions remplacées avec un lien vers leur successeur. Ne jamais transformer une hypothèse ou une configuration observée en décision validée sans source.
