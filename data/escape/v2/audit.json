@@ -1,0 +1,1341 @@
+{
+  "version": 2,
+  "seed": 1,
+  "candidates": 10,
+  "accepted": 10,
+  "rejected": {},
+  "simulations": 34067,
+  "elapsedMs": 11561,
+  "levels": [
+    {
+      "seed": 1,
+      "source": "retour-1-7",
+      "level": {
+        "id": "escape-v2-01",
+        "name": "L’autre côté",
+        "theme": "Découverte",
+        "columns": 6,
+        "rows": 7,
+        "platforms": [
+          {
+            "x": 0,
+            "y": 5,
+            "w": 6,
+            "h": 2
+          }
+        ],
+        "start": {
+          "x": 0.5,
+          "y": 5
+        },
+        "flag": {
+          "x": 3.5,
+          "y": 5
+        },
+        "direction": 1,
+        "items": [
+          {
+            "id": "metal-0",
+            "kind": "metal",
+            "position": null
+          }
+        ],
+        "switches": [
+          {
+            "id": "A",
+            "x": 4.5,
+            "y": 5
+          }
+        ],
+        "doors": [
+          {
+            "x": 2,
+            "y": 3,
+            "w": 0.2,
+            "h": 2,
+            "switchId": "A"
+          }
+        ],
+        "spikes": [],
+        "lasers": [],
+        "turrets": []
+      },
+      "offsetY": 4,
+      "audit": {
+        "status": "unique",
+        "solutions": [
+          [
+            {
+              "id": "metal-0",
+              "kind": "metal",
+              "position": {
+                "col": 4,
+                "row": 5
+              }
+            }
+          ]
+        ],
+        "simulations": 5,
+        "states": 5,
+        "elapsedMs": 5,
+        "allObjectsNecessary": true,
+        "omissions": {
+          "metal": {
+            "tested": 1,
+            "winning": 0
+          }
+        }
+      },
+      "quality": {
+        "legalConfigurations": 5,
+        "plausibleFailures": 4,
+        "objects": 1,
+        "events": [],
+        "durationTicks": 94
+      }
+    },
+    {
+      "seed": 1,
+      "source": "pics-2-2",
+      "level": {
+        "id": "escape-v2-02",
+        "name": "À découvert",
+        "theme": "Découverte",
+        "columns": 6,
+        "rows": 7,
+        "platforms": [
+          {
+            "x": 0,
+            "y": 5,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "x": 4,
+            "y": 3,
+            "w": 2,
+            "h": 4
+          }
+        ],
+        "start": {
+          "x": 0.5,
+          "y": 5
+        },
+        "flag": {
+          "x": 5.5,
+          "y": 3
+        },
+        "direction": 1,
+        "items": [
+          {
+            "kind": "bridge",
+            "id": "bridge-0",
+            "position": null
+          },
+          {
+            "kind": "spring",
+            "id": "spring-1",
+            "position": null
+          }
+        ],
+        "switches": [],
+        "doors": [],
+        "spikes": [
+          {
+            "x": 2,
+            "y": 6,
+            "w": 2,
+            "h": 0.5
+          }
+        ],
+        "lasers": [],
+        "turrets": []
+      },
+      "offsetY": 4,
+      "audit": {
+        "status": "unique",
+        "solutions": [
+          [
+            {
+              "kind": "bridge",
+              "id": "bridge-0",
+              "position": {
+                "col": 2,
+                "row": 5
+              }
+            },
+            {
+              "kind": "spring",
+              "id": "spring-1",
+              "position": {
+                "col": 2,
+                "row": 5
+              }
+            }
+          ]
+        ],
+        "simulations": 24,
+        "states": 24,
+        "elapsedMs": 48,
+        "allObjectsNecessary": true,
+        "omissions": {
+          "bridge": {
+            "tested": 4,
+            "winning": 0
+          },
+          "spring": {
+            "tested": 5,
+            "winning": 0
+          }
+        }
+      },
+      "quality": {
+        "legalConfigurations": 24,
+        "plausibleFailures": 23,
+        "objects": 2,
+        "events": [
+          "bounce:spring-1"
+        ],
+        "durationTicks": 161
+      }
+    },
+    {
+      "seed": 1,
+      "source": "retour-1-7",
+      "level": {
+        "id": "escape-v2-03",
+        "name": "Retour au balcon",
+        "theme": "Intermédiaire",
+        "columns": 6,
+        "rows": 7,
+        "platforms": [
+          {
+            "x": 0,
+            "y": 5,
+            "w": 6,
+            "h": 2
+          },
+          {
+            "x": 0,
+            "y": 3,
+            "w": 1,
+            "h": 0.4
+          }
+        ],
+        "start": {
+          "x": 0.5,
+          "y": 5
+        },
+        "flag": {
+          "x": 0.5,
+          "y": 3
+        },
+        "direction": 1,
+        "items": [
+          {
+            "kind": "spring",
+            "id": "spring-0",
+            "position": null
+          },
+          {
+            "kind": "turn",
+            "id": "turn-1",
+            "position": null
+          }
+        ],
+        "switches": [],
+        "doors": [],
+        "spikes": [],
+        "lasers": [],
+        "turrets": []
+      },
+      "offsetY": 4,
+      "audit": {
+        "status": "unique",
+        "solutions": [
+          [
+            {
+              "kind": "spring",
+              "id": "spring-0",
+              "position": {
+                "col": 2,
+                "row": 5
+              }
+            },
+            {
+              "kind": "turn",
+              "id": "turn-1",
+              "position": {
+                "col": 5,
+                "row": 5
+              }
+            }
+          ]
+        ],
+        "simulations": 43,
+        "states": 43,
+        "elapsedMs": 87,
+        "allObjectsNecessary": true,
+        "omissions": {
+          "spring": {
+            "tested": 7,
+            "winning": 0
+          },
+          "turn": {
+            "tested": 7,
+            "winning": 0
+          }
+        }
+      },
+      "quality": {
+        "legalConfigurations": 43,
+        "plausibleFailures": 42,
+        "objects": 2,
+        "events": [
+          "bounce:spring-0",
+          "turn:turn-1"
+        ],
+        "durationTicks": 324
+      }
+    },
+    {
+      "seed": 1,
+      "source": "poussee-45",
+      "level": {
+        "id": "escape-v2-04",
+        "name": "Rien n’est figé",
+        "theme": "Avancé",
+        "columns": 6,
+        "rows": 6,
+        "platforms": [
+          {
+            "x": 0,
+            "y": 5,
+            "w": 1,
+            "h": 1
+          },
+          {
+            "x": 1,
+            "y": 3,
+            "w": 1,
+            "h": 3
+          },
+          {
+            "x": 2,
+            "y": 3,
+            "w": 1,
+            "h": 3
+          },
+          {
+            "x": 3,
+            "y": 5,
+            "w": 1,
+            "h": 1
+          },
+          {
+            "x": 4,
+            "y": 5,
+            "w": 1,
+            "h": 1
+          },
+          {
+            "x": 5,
+            "y": 5,
+            "w": 1,
+            "h": 1
+          }
+        ],
+        "start": {
+          "x": 3.5,
+          "y": 5
+        },
+        "flag": {
+          "x": 2.5,
+          "y": 3
+        },
+        "direction": 1,
+        "items": [
+          {
+            "kind": "crate",
+            "id": "crate-0",
+            "position": null
+          },
+          {
+            "kind": "spring",
+            "id": "spring-1",
+            "position": null
+          },
+          {
+            "kind": "turn",
+            "id": "turn-2",
+            "position": null
+          }
+        ],
+        "switches": [],
+        "doors": [],
+        "spikes": [],
+        "lasers": [],
+        "turrets": []
+      },
+      "offsetY": 5,
+      "audit": {
+        "status": "unique",
+        "solutions": [
+          [
+            {
+              "kind": "crate",
+              "id": "crate-0",
+              "position": {
+                "col": 4,
+                "row": 5
+              }
+            },
+            {
+              "kind": "spring",
+              "id": "spring-1",
+              "position": {
+                "col": 4,
+                "row": 4
+              }
+            },
+            {
+              "kind": "turn",
+              "id": "turn-2",
+              "position": {
+                "col": 5,
+                "row": 5
+              }
+            }
+          ]
+        ],
+        "simulations": 186,
+        "states": 186,
+        "elapsedMs": 254,
+        "allObjectsNecessary": true,
+        "omissions": {
+          "crate": {
+            "tested": 31,
+            "winning": 0
+          },
+          "spring": {
+            "tested": 36,
+            "winning": 0
+          },
+          "turn": {
+            "tested": 36,
+            "winning": 0
+          }
+        }
+      },
+      "quality": {
+        "legalConfigurations": 186,
+        "plausibleFailures": 185,
+        "objects": 3,
+        "events": [
+          "push:crate-0",
+          "turn:turn-2",
+          "bounce:spring-1"
+        ],
+        "durationTicks": 157
+      }
+    },
+    {
+      "seed": 1,
+      "source": "retour-porte-2-7-5",
+      "level": {
+        "id": "escape-v2-05",
+        "name": "Double service",
+        "theme": "Intermédiaire",
+        "columns": 6,
+        "rows": 9,
+        "platforms": [
+          {
+            "x": 0,
+            "y": 7,
+            "w": 6,
+            "h": 2
+          },
+          {
+            "x": 0,
+            "y": 5,
+            "w": 2,
+            "h": 0.4
+          }
+        ],
+        "start": {
+          "x": 0.5,
+          "y": 7
+        },
+        "flag": {
+          "x": 0.5,
+          "y": 5
+        },
+        "direction": 1,
+        "items": [
+          {
+            "kind": "spring",
+            "id": "spring-0",
+            "position": null
+          },
+          {
+            "kind": "turn",
+            "id": "turn-1",
+            "position": null
+          },
+          {
+            "kind": "metal",
+            "id": "metal-2",
+            "position": null
+          }
+        ],
+        "switches": [
+          {
+            "id": "A",
+            "x": 5.5,
+            "y": 7
+          }
+        ],
+        "doors": [
+          {
+            "x": 0.8,
+            "y": 3,
+            "w": 0.2,
+            "h": 2,
+            "switchId": "A"
+          }
+        ],
+        "spikes": [],
+        "lasers": [],
+        "turrets": []
+      },
+      "offsetY": 2,
+      "audit": {
+        "status": "unique",
+        "solutions": [
+          [
+            {
+              "kind": "spring",
+              "id": "spring-0",
+              "position": {
+                "col": 3,
+                "row": 7
+              }
+            },
+            {
+              "kind": "turn",
+              "id": "turn-1",
+              "position": {
+                "col": 5,
+                "row": 6
+              }
+            },
+            {
+              "kind": "metal",
+              "id": "metal-2",
+              "position": {
+                "col": 5,
+                "row": 7
+              }
+            }
+          ]
+        ],
+        "simulations": 301,
+        "states": 301,
+        "elapsedMs": 352,
+        "allObjectsNecessary": true,
+        "omissions": {
+          "metal": {
+            "tested": 43,
+            "winning": 0
+          },
+          "spring": {
+            "tested": 49,
+            "winning": 0
+          },
+          "turn": {
+            "tested": 49,
+            "winning": 0
+          }
+        }
+      },
+      "quality": {
+        "legalConfigurations": 301,
+        "plausibleFailures": 300,
+        "objects": 3,
+        "events": [
+          "bounce:spring-0",
+          "turn:turn-1"
+        ],
+        "durationTicks": 326
+      }
+    },
+    {
+      "seed": 1,
+      "source": "traverse-2-3",
+      "level": {
+        "id": "escape-v2-06",
+        "name": "Correspondance",
+        "theme": "Intermédiaire",
+        "columns": 9,
+        "rows": 11,
+        "platforms": [
+          {
+            "x": 0,
+            "y": 3,
+            "w": 2,
+            "h": 0.4
+          },
+          {
+            "x": 2,
+            "y": 1,
+            "w": 1,
+            "h": 9
+          },
+          {
+            "x": 3,
+            "y": 9,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "x": 7,
+            "y": 7,
+            "w": 2,
+            "h": 4
+          }
+        ],
+        "start": {
+          "x": 0.5,
+          "y": 3
+        },
+        "flag": {
+          "x": 8.5,
+          "y": 7
+        },
+        "direction": 1,
+        "items": [
+          {
+            "kind": "portal",
+            "id": "portal-0",
+            "position": null
+          },
+          {
+            "kind": "bridge",
+            "id": "bridge-1",
+            "position": null
+          },
+          {
+            "kind": "spring",
+            "id": "spring-2",
+            "position": null
+          }
+        ],
+        "switches": [],
+        "doors": [],
+        "spikes": [],
+        "lasers": [],
+        "turrets": [],
+        "exit": {
+          "x": 3.5,
+          "y": 9
+        }
+      },
+      "offsetY": 0,
+      "audit": {
+        "status": "unique",
+        "solutions": [
+          [
+            {
+              "kind": "portal",
+              "id": "portal-0",
+              "position": {
+                "col": 1,
+                "row": 3
+              }
+            },
+            {
+              "kind": "bridge",
+              "id": "bridge-1",
+              "position": {
+                "col": 5,
+                "row": 9
+              }
+            },
+            {
+              "kind": "spring",
+              "id": "spring-2",
+              "position": {
+                "col": 5,
+                "row": 9
+              }
+            }
+          ]
+        ],
+        "simulations": 318,
+        "states": 318,
+        "elapsedMs": 267,
+        "allObjectsNecessary": true,
+        "omissions": {
+          "bridge": {
+            "tested": 43,
+            "winning": 0
+          },
+          "spring": {
+            "tested": 46,
+            "winning": 0
+          },
+          "portal": {
+            "tested": 46,
+            "winning": 0
+          }
+        }
+      },
+      "quality": {
+        "legalConfigurations": 318,
+        "plausibleFailures": 317,
+        "objects": 3,
+        "events": [
+          "teleport:portal-0",
+          "bounce:spring-2"
+        ],
+        "durationTicks": 192
+      }
+    },
+    {
+      "seed": 1,
+      "source": "rempart-2-3-0",
+      "level": {
+        "id": "escape-v2-07",
+        "name": "La traversée",
+        "theme": "Avancé",
+        "columns": 9,
+        "rows": 8,
+        "platforms": [
+          {
+            "x": 0,
+            "y": 6,
+            "w": 3,
+            "h": 2
+          },
+          {
+            "x": 4,
+            "y": 6,
+            "w": 1,
+            "h": 2
+          },
+          {
+            "x": 7,
+            "y": 3,
+            "w": 2,
+            "h": 5
+          }
+        ],
+        "start": {
+          "x": 0.5,
+          "y": 6
+        },
+        "flag": {
+          "x": 8.5,
+          "y": 3
+        },
+        "direction": 1,
+        "items": [
+          {
+            "kind": "metal",
+            "id": "metal-0",
+            "position": null
+          },
+          {
+            "kind": "bridge",
+            "id": "bridge-1",
+            "position": null
+          },
+          {
+            "kind": "spring",
+            "id": "spring-2",
+            "position": null
+          },
+          {
+            "kind": "spring",
+            "id": "spring-3",
+            "position": null
+          }
+        ],
+        "switches": [],
+        "doors": [],
+        "spikes": [],
+        "lasers": [
+          {
+            "x": 6.9,
+            "y": 5.5,
+            "direction": -1
+          }
+        ],
+        "turrets": []
+      },
+      "offsetY": 3,
+      "audit": {
+        "status": "unique",
+        "solutions": [
+          [
+            {
+              "kind": "metal",
+              "id": "metal-0",
+              "position": {
+                "col": 4,
+                "row": 6
+              }
+            },
+            {
+              "kind": "bridge",
+              "id": "bridge-1",
+              "position": {
+                "col": 5,
+                "row": 5
+              }
+            },
+            {
+              "kind": "spring",
+              "id": "spring-2",
+              "position": {
+                "col": 5,
+                "row": 5
+              }
+            },
+            {
+              "kind": "spring",
+              "id": "spring-3",
+              "position": {
+                "col": 2,
+                "row": 6
+              }
+            }
+          ]
+        ],
+        "simulations": 1185,
+        "states": 1185,
+        "elapsedMs": 655,
+        "allObjectsNecessary": true,
+        "omissions": {
+          "metal": {
+            "tested": 166,
+            "winning": 0
+          },
+          "bridge": {
+            "tested": 96,
+            "winning": 0
+          },
+          "spring": {
+            "tested": 378,
+            "winning": 0
+          }
+        }
+      },
+      "quality": {
+        "legalConfigurations": 1185,
+        "plausibleFailures": 1184,
+        "objects": 4,
+        "events": [
+          "bounce:spring-3",
+          "bounce:spring-2"
+        ],
+        "durationTicks": 260
+      }
+    },
+    {
+      "seed": 1,
+      "source": "poussee-304",
+      "level": {
+        "id": "escape-v2-08",
+        "name": "Sens contraire",
+        "theme": "Avancé",
+        "columns": 6,
+        "rows": 9,
+        "platforms": [
+          {
+            "x": 0,
+            "y": 6,
+            "w": 1,
+            "h": 3
+          },
+          {
+            "x": 1,
+            "y": 4,
+            "w": 1,
+            "h": 5
+          },
+          {
+            "x": 2,
+            "y": 7,
+            "w": 1,
+            "h": 2
+          },
+          {
+            "x": 3,
+            "y": 6,
+            "w": 1,
+            "h": 3
+          },
+          {
+            "x": 4,
+            "y": 6,
+            "w": 1,
+            "h": 3
+          },
+          {
+            "x": 5,
+            "y": 5,
+            "w": 1,
+            "h": 4
+          }
+        ],
+        "start": {
+          "x": 4.5,
+          "y": 6
+        },
+        "flag": {
+          "x": 5.5,
+          "y": 5
+        },
+        "direction": -1,
+        "items": [
+          {
+            "kind": "crate",
+            "id": "crate-0",
+            "position": null
+          },
+          {
+            "kind": "spring",
+            "id": "spring-1",
+            "position": null
+          },
+          {
+            "kind": "turn",
+            "id": "turn-2",
+            "position": null
+          }
+        ],
+        "switches": [
+          {
+            "id": "A",
+            "x": 0.5,
+            "y": 6
+          }
+        ],
+        "doors": [
+          {
+            "x": 5,
+            "y": 3,
+            "w": 0.2,
+            "h": 2,
+            "switchId": "A"
+          }
+        ],
+        "spikes": [],
+        "lasers": [],
+        "turrets": []
+      },
+      "offsetY": 2,
+      "audit": {
+        "status": "unique",
+        "solutions": [
+          [
+            {
+              "kind": "crate",
+              "id": "crate-0",
+              "position": {
+                "col": 0,
+                "row": 6
+              }
+            },
+            {
+              "kind": "spring",
+              "id": "spring-1",
+              "position": {
+                "col": 3,
+                "row": 6
+              }
+            },
+            {
+              "kind": "turn",
+              "id": "turn-2",
+              "position": {
+                "col": 1,
+                "row": 4
+              }
+            }
+          ]
+        ],
+        "simulations": 105,
+        "states": 105,
+        "elapsedMs": 125,
+        "allObjectsNecessary": true,
+        "omissions": {
+          "crate": {
+            "tested": 21,
+            "winning": 0
+          },
+          "spring": {
+            "tested": 25,
+            "winning": 0
+          },
+          "turn": {
+            "tested": 25,
+            "winning": 0
+          }
+        }
+      },
+      "quality": {
+        "legalConfigurations": 105,
+        "plausibleFailures": 104,
+        "objects": 3,
+        "events": [
+          "bounce:spring-1",
+          "turn:turn-2"
+        ],
+        "durationTicks": 230
+      }
+    },
+    {
+      "seed": 1,
+      "source": "chaine-tir-7.5-0-31",
+      "level": {
+        "id": "escape-v2-09",
+        "name": "Sous surveillance",
+        "theme": "Avancé",
+        "columns": 6,
+        "rows": 7,
+        "platforms": [
+          {
+            "x": 0,
+            "y": 6,
+            "w": 1,
+            "h": 1
+          },
+          {
+            "x": 1,
+            "y": 4,
+            "w": 1,
+            "h": 3
+          },
+          {
+            "x": 2,
+            "y": 4,
+            "w": 1,
+            "h": 3
+          },
+          {
+            "x": 3,
+            "y": 6,
+            "w": 1,
+            "h": 1
+          },
+          {
+            "x": 4,
+            "y": 6,
+            "w": 1,
+            "h": 1
+          },
+          {
+            "x": 5,
+            "y": 6,
+            "w": 1,
+            "h": 1
+          }
+        ],
+        "start": {
+          "x": 3.5,
+          "y": 6
+        },
+        "flag": {
+          "x": 2.5,
+          "y": 4
+        },
+        "direction": 1,
+        "items": [
+          {
+            "kind": "crate",
+            "id": "crate-0",
+            "position": null
+          },
+          {
+            "kind": "spring",
+            "id": "spring-1",
+            "position": null
+          },
+          {
+            "kind": "turn",
+            "id": "turn-2",
+            "position": null
+          },
+          {
+            "id": "metal-3",
+            "kind": "metal",
+            "position": null
+          }
+        ],
+        "switches": [],
+        "doors": [],
+        "spikes": [],
+        "lasers": [],
+        "turrets": [
+          {
+            "x": 0.05,
+            "y": 3.5,
+            "direction": 1,
+            "period": 90,
+            "phase": 31
+          }
+        ]
+      },
+      "offsetY": 4,
+      "audit": {
+        "status": "unique",
+        "solutions": [
+          [
+            {
+              "kind": "crate",
+              "id": "crate-0",
+              "position": {
+                "col": 4,
+                "row": 6
+              }
+            },
+            {
+              "kind": "spring",
+              "id": "spring-1",
+              "position": {
+                "col": 4,
+                "row": 5
+              }
+            },
+            {
+              "kind": "turn",
+              "id": "turn-2",
+              "position": {
+                "col": 5,
+                "row": 6
+              }
+            },
+            {
+              "id": "metal-3",
+              "kind": "metal",
+              "position": {
+                "col": 1,
+                "row": 4
+              }
+            }
+          ]
+        ],
+        "simulations": 1271,
+        "states": 1271,
+        "elapsedMs": 920,
+        "allObjectsNecessary": true,
+        "omissions": {
+          "crate": {
+            "tested": 186,
+            "winning": 0
+          },
+          "metal": {
+            "tested": 186,
+            "winning": 0
+          },
+          "spring": {
+            "tested": 246,
+            "winning": 0
+          },
+          "turn": {
+            "tested": 246,
+            "winning": 0
+          }
+        }
+      },
+      "quality": {
+        "legalConfigurations": 1271,
+        "plausibleFailures": 1270,
+        "objects": 4,
+        "events": [
+          "push:crate-0",
+          "turn:turn-2",
+          "bounce:spring-1"
+        ],
+        "durationTicks": 157
+      }
+    },
+    {
+      "seed": 1,
+      "source": "relais-0-3",
+      "level": {
+        "id": "escape-v2-10",
+        "name": "Dernière liaison",
+        "theme": "Avancé",
+        "columns": 9,
+        "rows": 11,
+        "platforms": [
+          {
+            "x": 0,
+            "y": 3,
+            "w": 2,
+            "h": 0.4
+          },
+          {
+            "x": 2,
+            "y": 1,
+            "w": 1,
+            "h": 4
+          },
+          {
+            "x": 0,
+            "y": 9,
+            "w": 3,
+            "h": 2
+          },
+          {
+            "x": 4,
+            "y": 9,
+            "w": 1,
+            "h": 2
+          },
+          {
+            "x": 7,
+            "y": 6,
+            "w": 2,
+            "h": 5
+          }
+        ],
+        "start": {
+          "x": 0.5,
+          "y": 3
+        },
+        "flag": {
+          "x": 8.5,
+          "y": 6
+        },
+        "direction": 1,
+        "items": [
+          {
+            "kind": "portal",
+            "id": "portal-0",
+            "position": null
+          },
+          {
+            "kind": "metal",
+            "id": "metal-1",
+            "position": null
+          },
+          {
+            "kind": "bridge",
+            "id": "bridge-2",
+            "position": null
+          },
+          {
+            "kind": "spring",
+            "id": "spring-3",
+            "position": null
+          },
+          {
+            "kind": "spring",
+            "id": "spring-4",
+            "position": null
+          }
+        ],
+        "switches": [],
+        "doors": [],
+        "spikes": [],
+        "lasers": [
+          {
+            "x": 6.9,
+            "y": 8.5,
+            "direction": -1
+          }
+        ],
+        "turrets": [],
+        "exit": {
+          "x": 0.5,
+          "y": 9
+        }
+      },
+      "offsetY": 0,
+      "audit": {
+        "status": "unique",
+        "solutions": [
+          [
+            {
+              "kind": "portal",
+              "id": "portal-0",
+              "position": {
+                "col": 1,
+                "row": 3
+              }
+            },
+            {
+              "kind": "metal",
+              "id": "metal-1",
+              "position": {
+                "col": 4,
+                "row": 9
+              }
+            },
+            {
+              "kind": "bridge",
+              "id": "bridge-2",
+              "position": {
+                "col": 5,
+                "row": 8
+              }
+            },
+            {
+              "kind": "spring",
+              "id": "spring-3",
+              "position": {
+                "col": 5,
+                "row": 8
+              }
+            },
+            {
+              "kind": "spring",
+              "id": "spring-4",
+              "position": {
+                "col": 2,
+                "row": 9
+              }
+            }
+          ]
+        ],
+        "simulations": 30629,
+        "states": 30629,
+        "elapsedMs": 8809,
+        "allObjectsNecessary": true,
+        "omissions": {
+          "metal": {
+            "tested": 3135,
+            "winning": 0
+          },
+          "bridge": {
+            "tested": 2335,
+            "winning": 0
+          },
+          "spring": {
+            "tested": 7502,
+            "winning": 0
+          },
+          "portal": {
+            "tested": 3795,
+            "winning": 0
+          }
+        }
+      },
+      "quality": {
+        "legalConfigurations": 30629,
+        "plausibleFailures": 30628,
+        "objects": 5,
+        "events": [
+          "teleport:portal-0",
+          "bounce:spring-4",
+          "bounce:spring-3"
+        ],
+        "durationTicks": 292
+      }
+    }
+  ]
+}

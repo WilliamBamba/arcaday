@@ -1,0 +1,701 @@
+[
+  {
+    "id": "escape-v2-01",
+    "name": "L’autre côté",
+    "theme": "Découverte",
+    "columns": 6,
+    "rows": 7,
+    "platforms": [
+      {
+        "x": 0,
+        "y": 5,
+        "w": 6,
+        "h": 2
+      }
+    ],
+    "start": {
+      "x": 0.5,
+      "y": 5
+    },
+    "flag": {
+      "x": 3.5,
+      "y": 5
+    },
+    "direction": 1,
+    "items": [
+      {
+        "id": "metal-0",
+        "kind": "metal",
+        "position": null
+      }
+    ],
+    "switches": [
+      {
+        "id": "A",
+        "x": 4.5,
+        "y": 5
+      }
+    ],
+    "doors": [
+      {
+        "x": 2,
+        "y": 3,
+        "w": 0.2,
+        "h": 2,
+        "switchId": "A"
+      }
+    ],
+    "spikes": [],
+    "lasers": [],
+    "turrets": []
+  },
+  {
+    "id": "escape-v2-02",
+    "name": "À découvert",
+    "theme": "Découverte",
+    "columns": 6,
+    "rows": 7,
+    "platforms": [
+      {
+        "x": 0,
+        "y": 5,
+        "w": 2,
+        "h": 2
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "w": 2,
+        "h": 4
+      }
+    ],
+    "start": {
+      "x": 0.5,
+      "y": 5
+    },
+    "flag": {
+      "x": 5.5,
+      "y": 3
+    },
+    "direction": 1,
+    "items": [
+      {
+        "kind": "bridge",
+        "id": "bridge-0",
+        "position": null
+      },
+      {
+        "kind": "spring",
+        "id": "spring-1",
+        "position": null
+      }
+    ],
+    "switches": [],
+    "doors": [],
+    "spikes": [
+      {
+        "x": 2,
+        "y": 6,
+        "w": 2,
+        "h": 0.5
+      }
+    ],
+    "lasers": [],
+    "turrets": []
+  },
+  {
+    "id": "escape-v2-03",
+    "name": "Retour au balcon",
+    "theme": "Intermédiaire",
+    "columns": 6,
+    "rows": 7,
+    "platforms": [
+      {
+        "x": 0,
+        "y": 5,
+        "w": 6,
+        "h": 2
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "w": 1,
+        "h": 0.4
+      }
+    ],
+    "start": {
+      "x": 0.5,
+      "y": 5
+    },
+    "flag": {
+      "x": 0.5,
+      "y": 3
+    },
+    "direction": 1,
+    "items": [
+      {
+        "kind": "spring",
+        "id": "spring-0",
+        "position": null
+      },
+      {
+        "kind": "turn",
+        "id": "turn-1",
+        "position": null
+      }
+    ],
+    "switches": [],
+    "doors": [],
+    "spikes": [],
+    "lasers": [],
+    "turrets": []
+  },
+  {
+    "id": "escape-v2-04",
+    "name": "Rien n’est figé",
+    "theme": "Avancé",
+    "columns": 6,
+    "rows": 6,
+    "platforms": [
+      {
+        "x": 0,
+        "y": 5,
+        "w": 1,
+        "h": 1
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "w": 1,
+        "h": 3
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "w": 1,
+        "h": 3
+      },
+      {
+        "x": 3,
+        "y": 5,
+        "w": 1,
+        "h": 1
+      },
+      {
+        "x": 4,
+        "y": 5,
+        "w": 1,
+        "h": 1
+      },
+      {
+        "x": 5,
+        "y": 5,
+        "w": 1,
+        "h": 1
+      }
+    ],
+    "start": {
+      "x": 3.5,
+      "y": 5
+    },
+    "flag": {
+      "x": 2.5,
+      "y": 3
+    },
+    "direction": 1,
+    "items": [
+      {
+        "kind": "crate",
+        "id": "crate-0",
+        "position": null
+      },
+      {
+        "kind": "spring",
+        "id": "spring-1",
+        "position": null
+      },
+      {
+        "kind": "turn",
+        "id": "turn-2",
+        "position": null
+      }
+    ],
+    "switches": [],
+    "doors": [],
+    "spikes": [],
+    "lasers": [],
+    "turrets": []
+  },
+  {
+    "id": "escape-v2-05",
+    "name": "Double service",
+    "theme": "Intermédiaire",
+    "columns": 6,
+    "rows": 9,
+    "platforms": [
+      {
+        "x": 0,
+        "y": 7,
+        "w": 6,
+        "h": 2
+      },
+      {
+        "x": 0,
+        "y": 5,
+        "w": 2,
+        "h": 0.4
+      }
+    ],
+    "start": {
+      "x": 0.5,
+      "y": 7
+    },
+    "flag": {
+      "x": 0.5,
+      "y": 5
+    },
+    "direction": 1,
+    "items": [
+      {
+        "kind": "spring",
+        "id": "spring-0",
+        "position": null
+      },
+      {
+        "kind": "turn",
+        "id": "turn-1",
+        "position": null
+      },
+      {
+        "kind": "metal",
+        "id": "metal-2",
+        "position": null
+      }
+    ],
+    "switches": [
+      {
+        "id": "A",
+        "x": 5.5,
+        "y": 7
+      }
+    ],
+    "doors": [
+      {
+        "x": 0.8,
+        "y": 3,
+        "w": 0.2,
+        "h": 2,
+        "switchId": "A"
+      }
+    ],
+    "spikes": [],
+    "lasers": [],
+    "turrets": []
+  },
+  {
+    "id": "escape-v2-06",
+    "name": "Correspondance",
+    "theme": "Intermédiaire",
+    "columns": 9,
+    "rows": 11,
+    "platforms": [
+      {
+        "x": 0,
+        "y": 3,
+        "w": 2,
+        "h": 0.4
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "w": 1,
+        "h": 9
+      },
+      {
+        "x": 3,
+        "y": 9,
+        "w": 2,
+        "h": 2
+      },
+      {
+        "x": 7,
+        "y": 7,
+        "w": 2,
+        "h": 4
+      }
+    ],
+    "start": {
+      "x": 0.5,
+      "y": 3
+    },
+    "flag": {
+      "x": 8.5,
+      "y": 7
+    },
+    "direction": 1,
+    "items": [
+      {
+        "kind": "portal",
+        "id": "portal-0",
+        "position": null
+      },
+      {
+        "kind": "bridge",
+        "id": "bridge-1",
+        "position": null
+      },
+      {
+        "kind": "spring",
+        "id": "spring-2",
+        "position": null
+      }
+    ],
+    "switches": [],
+    "doors": [],
+    "spikes": [],
+    "lasers": [],
+    "turrets": [],
+    "exit": {
+      "x": 3.5,
+      "y": 9
+    }
+  },
+  {
+    "id": "escape-v2-07",
+    "name": "La traversée",
+    "theme": "Avancé",
+    "columns": 9,
+    "rows": 8,
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6,
+        "w": 3,
+        "h": 2
+      },
+      {
+        "x": 4,
+        "y": 6,
+        "w": 1,
+        "h": 2
+      },
+      {
+        "x": 7,
+        "y": 3,
+        "w": 2,
+        "h": 5
+      }
+    ],
+    "start": {
+      "x": 0.5,
+      "y": 6
+    },
+    "flag": {
+      "x": 8.5,
+      "y": 3
+    },
+    "direction": 1,
+    "items": [
+      {
+        "kind": "metal",
+        "id": "metal-0",
+        "position": null
+      },
+      {
+        "kind": "bridge",
+        "id": "bridge-1",
+        "position": null
+      },
+      {
+        "kind": "spring",
+        "id": "spring-2",
+        "position": null
+      },
+      {
+        "kind": "spring",
+        "id": "spring-3",
+        "position": null
+      }
+    ],
+    "switches": [],
+    "doors": [],
+    "spikes": [],
+    "lasers": [
+      {
+        "x": 6.9,
+        "y": 5.5,
+        "direction": -1
+      }
+    ],
+    "turrets": []
+  },
+  {
+    "id": "escape-v2-08",
+    "name": "Sens contraire",
+    "theme": "Avancé",
+    "columns": 6,
+    "rows": 9,
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6,
+        "w": 1,
+        "h": 3
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "w": 1,
+        "h": 5
+      },
+      {
+        "x": 2,
+        "y": 7,
+        "w": 1,
+        "h": 2
+      },
+      {
+        "x": 3,
+        "y": 6,
+        "w": 1,
+        "h": 3
+      },
+      {
+        "x": 4,
+        "y": 6,
+        "w": 1,
+        "h": 3
+      },
+      {
+        "x": 5,
+        "y": 5,
+        "w": 1,
+        "h": 4
+      }
+    ],
+    "start": {
+      "x": 4.5,
+      "y": 6
+    },
+    "flag": {
+      "x": 5.5,
+      "y": 5
+    },
+    "direction": -1,
+    "items": [
+      {
+        "kind": "crate",
+        "id": "crate-0",
+        "position": null
+      },
+      {
+        "kind": "spring",
+        "id": "spring-1",
+        "position": null
+      },
+      {
+        "kind": "turn",
+        "id": "turn-2",
+        "position": null
+      }
+    ],
+    "switches": [
+      {
+        "id": "A",
+        "x": 0.5,
+        "y": 6
+      }
+    ],
+    "doors": [
+      {
+        "x": 5,
+        "y": 3,
+        "w": 0.2,
+        "h": 2,
+        "switchId": "A"
+      }
+    ],
+    "spikes": [],
+    "lasers": [],
+    "turrets": []
+  },
+  {
+    "id": "escape-v2-09",
+    "name": "Sous surveillance",
+    "theme": "Avancé",
+    "columns": 6,
+    "rows": 7,
+    "platforms": [
+      {
+        "x": 0,
+        "y": 6,
+        "w": 1,
+        "h": 1
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "w": 1,
+        "h": 3
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "w": 1,
+        "h": 3
+      },
+      {
+        "x": 3,
+        "y": 6,
+        "w": 1,
+        "h": 1
+      },
+      {
+        "x": 4,
+        "y": 6,
+        "w": 1,
+        "h": 1
+      },
+      {
+        "x": 5,
+        "y": 6,
+        "w": 1,
+        "h": 1
+      }
+    ],
+    "start": {
+      "x": 3.5,
+      "y": 6
+    },
+    "flag": {
+      "x": 2.5,
+      "y": 4
+    },
+    "direction": 1,
+    "items": [
+      {
+        "kind": "crate",
+        "id": "crate-0",
+        "position": null
+      },
+      {
+        "kind": "spring",
+        "id": "spring-1",
+        "position": null
+      },
+      {
+        "kind": "turn",
+        "id": "turn-2",
+        "position": null
+      },
+      {
+        "id": "metal-3",
+        "kind": "metal",
+        "position": null
+      }
+    ],
+    "switches": [],
+    "doors": [],
+    "spikes": [],
+    "lasers": [],
+    "turrets": [
+      {
+        "x": 0.05,
+        "y": 3.5,
+        "direction": 1,
+        "period": 90,
+        "phase": 31
+      }
+    ]
+  },
+  {
+    "id": "escape-v2-10",
+    "name": "Dernière liaison",
+    "theme": "Avancé",
+    "columns": 9,
+    "rows": 11,
+    "platforms": [
+      {
+        "x": 0,
+        "y": 3,
+        "w": 2,
+        "h": 0.4
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "w": 1,
+        "h": 4
+      },
+      {
+        "x": 0,
+        "y": 9,
+        "w": 3,
+        "h": 2
+      },
+      {
+        "x": 4,
+        "y": 9,
+        "w": 1,
+        "h": 2
+      },
+      {
+        "x": 7,
+        "y": 6,
+        "w": 2,
+        "h": 5
+      }
+    ],
+    "start": {
+      "x": 0.5,
+      "y": 3
+    },
+    "flag": {
+      "x": 8.5,
+      "y": 6
+    },
+    "direction": 1,
+    "items": [
+      {
+        "kind": "portal",
+        "id": "portal-0",
+        "position": null
+      },
+      {
+        "kind": "metal",
+        "id": "metal-1",
+        "position": null
+      },
+      {
+        "kind": "bridge",
+        "id": "bridge-2",
+        "position": null
+      },
+      {
+        "kind": "spring",
+        "id": "spring-3",
+        "position": null
+      },
+      {
+        "kind": "spring",
+        "id": "spring-4",
+        "position": null
+      }
+    ],
+    "switches": [],
+    "doors": [],
+    "spikes": [],
+    "lasers": [
+      {
+        "x": 6.9,
+        "y": 8.5,
+        "direction": -1
+      }
+    ],
+    "turrets": [],
+    "exit": {
+      "x": 0.5,
+      "y": 9
+    }
+  }
+]
