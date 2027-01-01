@@ -269,6 +269,17 @@ Registre initial établi le **8 novembre 2026** à partir d’[AGENTS.md](../../
   artificielle. Enrichir les familles après les retours sur iPhone, conserver les
   certificats et recalculer dès qu'une règle physique ou un terrain change.
 
+## ADR-026 — Connexion horizontale et collisions périodiques V2
+
+- **Statut** : implémentée, réservée aux niveaux `wrapX: true` ; anciennes cartes inchangées.
+- **Contexte** : retour iPhone favorable aux chaînes du niveau 4 ; demande de parcours circulaires sans physique complexe.
+- **Décision** : boucler l'abscisse uniquement, conserver hauteur, direction, vitesse et état de saut/chute. Les solides, appuis et volumes de contact ont des images périodiques aux deux bords ; pas de remise sur le sol ni de mur invisible à la jonction.
+- **Caisses** : la poussée peut faire traverser une caisse ; collision et gravité continuent de part et d'autre. Une charge n'est toujours pas transportée horizontalement. Pendant la préparation, tous les objets sont entiers dans le terrain ; pas de pont à cheval sur le bord.
+- **Dangers** : lasers et projectiles s'arrêtent aux limites. Leurs contacts avec les corps déjà à cheval sur la jonction restent évalués des deux côtés. Pics, portes et terrain conservent leurs volumes. Pas de propagation circulaire infinie d'un rayon.
+- **Déterminisme** : abscisses bouclées arrondies à 10⁻⁹ case, règle partagée par jeu et solveur. Détection d'états exactement répétés comprenant objets, vitesses verticales, verrous, téléporteurs utilisés, tirs et phase des tourelles. Pas de détection approximative déclarée comme preuve. La limite existante de 1 800 pas reste une règle d'échec, même sans répétition démontrée.
+- **Affichage** : marques ↔ aux bords, silhouettes dupliquées et découpées à la jonction pendant la simulation. Aucune commande nouvelle ni placement suggéré.
+- **Conséquences** : aucun changement de la simulation des cartes non circulaires ; recertification des dix références historiques et tests de jonction obligatoires.
+
 ## Orientations et choix encore à confirmer
 
 - Architecture au-delà du prototype statique, hébergement public et distribution iOS/Android.

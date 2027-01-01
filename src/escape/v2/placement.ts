@@ -1,13 +1,13 @@
-import { block, box, clone, height, overlaps, supports, width, type Item, type Level } from './model';
+import { periodic, block, box, clone, height, overlaps, supports, width, type Item, type Level } from './model';
 import type { Position, Platform } from '../levels';
 const on = (surfaces: Platform[],x:number,y:number) => surfaces.some(s=>x>=s.x-.001 && x<=s.x+s.w+.001 && Math.abs(y-s.y)<.002);
 const anchor = (surfaces: Platform[],x:number,y:number) => surfaces.some(s=>x>=s.x && x<=s.x+s.w && y>=s.y-.001 && y<s.y+s.h);
 export function supported(level:Level,items:Item[],item:Item): boolean {
   if (!item.position) return true;
   const {col:x,row:y}=item.position;
-  const solids=[...level.platforms,...items.filter(i=>i.id!==item.id && i.position && supports(i)).map(box)];
+  const solids=periodic(level,[...level.platforms,...items.filter(i=>i.id!==item.id && i.position && supports(i)).map(box)]);
   if(item.kind==='bridge') {
-    const anchors=[...level.platforms,...items.filter(i=>i.id!==item.id && i.position && block(i.kind)).map(box)];
+    const anchors=periodic(level,[...level.platforms,...items.filter(i=>i.id!==item.id && i.position && block(i.kind)).map(box)]);
     return (anchor(anchors,x-.05,y)||on(anchors,x+.05,y))&&(anchor(anchors,x+2.05,y)||on(anchors,x+1.95,y));
   }
   return on(solids,x+.1,y)&&on(solids,x+.9,y);

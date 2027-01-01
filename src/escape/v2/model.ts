@@ -7,6 +7,7 @@ export interface Door extends Platform { switchId: string }
 export interface Emitter extends Point { direction: -1 | 1 }
 export interface Level {
   id: string; name: string; theme: string; columns: number; rows: number;
+  wrapX?: boolean;
   platforms: Platform[]; start: Point; direction: -1 | 1; flag: Point; items: Item[];
   switches: Switch[]; doors: Door[]; spikes: Platform[]; lasers: Emitter[];
   turrets: (Emitter & { period: number; phase: number })[]; exit?: Point;
@@ -20,3 +21,8 @@ export const clone = (items: Item[]): Item[] => items.map(i=>({...i,position:i.p
 export const box = (i: Item): Platform => ({x:i.position!.col,y:i.position!.row-height(i.kind),w:width(i.kind),h:i.kind==='bridge'?.12:height(i.kind)});
 export const overlaps = (a: Platform,b: Platform) => a.x < b.x+b.w-.001 && a.x+a.w > b.x+.001 && a.y < b.y+b.h-.001 && a.y+a.h > b.y+.001;
 export const supports = (i: Item) => block(i.kind) || i.kind === 'bridge';
+
+/** Periodic collision images; preparation still uses whole, in-bounds objects. */
+export const periodic = (level:Level, shapes:Platform[]):Platform[] => level.wrapX
+  ? shapes.flatMap(p=>[p,{...p,x:p.x-level.columns},{...p,x:p.x+level.columns}]) : shapes;
+export const wrap = (x:number,columns:number) => Math.round((((x%columns)+columns)%columns)*1e9)/1e9 % columns;
