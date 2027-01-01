@@ -27,6 +27,13 @@ objets multifonctions, caisses poussées, dangers, mécanismes, retours et tél�
 Un niveau doit avoir une configuration gagnante unique et chaque objet doit être
 indispensable, mais ces preuves ne remplacent pas la qualité de l'énigme. Les usages
 concurrents et les réactions en chaîne priment sur l'allongement du parcours.
+Le retour iPhone suivant valide notamment « Rien n’est figé », ses supports
+mobiles et les conséquences différées des placements. La priorité devient la
+génération de parcours diversifiés, notamment circulaires, avec départs sûrs et
+choix ambigus. La qualité ludique prime sur un objectif de 100 niveaux ; la
+refonte graphique majeure est reportée. Un nouveau catalogue d’entraînement
+présélectionné complète les références, sans bascule quotidienne automatique.
+
 Dix références V2 sont accessibles dans un laboratoire d'entraînement séparé ;
 le quotidien V1 n'est pas remplacé. Voir les [règles et limites V2](daily-escape-v2.md).
 

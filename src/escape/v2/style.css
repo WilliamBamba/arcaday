@@ -20,3 +20,5 @@
 .v2 .object.selected .object-hit { stroke-width:2;fill:#79b39925; }
 .mechanism-label { font:700 10px monospace;fill:#654a57;text-anchor:middle; }
 @media (max-height:610px) { .v2 .brand {min-height:26px}.v2 #help{height:28px}.v2 .tool{min-height:38px}.v2 .launch-row button{min-height:42px} }
+
+.v2 .catalogue-controls{display:flex;gap:6px;min-height:28px}.v2 .catalogue-controls select{min-width:0;min-height:28px;font-size:10px}.v2 #collection{flex:2}.v2 #difficulty{flex:1}.v2 #seam-hero{pointer-events:none}

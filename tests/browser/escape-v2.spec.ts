@@ -42,6 +42,7 @@ test('direct selection, dependent recovery, undo, invalid placement and sub-cell
 });
 test('all geometry, inventory and PLAY visible on short portrait screens; training link',async({page})=>{
  await page.goto('/escape.html');await page.locator('#training').tap();await page.getByRole('link',{name:/Laboratoire V2/}).tap();
+ await page.locator('#collection').selectOption('history');
  for(const size of [{width:320,height:568},{width:390,height:664},{width:430,height:844}]){
   await page.setViewportSize(size);await page.locator('#level-select').selectOption('9');
   for(const id of ['board','inventory','play']){const b=(await page.locator('#'+id).boundingBox())!;expect(b.y).toBeGreaterThanOrEqual(0);expect(b.y+b.height).toBeLessThanOrEqual(size.height);}

@@ -1,49 +1,60 @@
 # Arcaday — mémoire du projet
 
-État consolidé pour le laboratoire **Daily Escape V2**, après le catalogue quotidien V1.
-Commencer par la section 0, puis vérifier Git, la PR et `release.json`.
-**Vérifié** désigne les observations des outils ; **rapporté** les confirmations utilisateur.
+État consolidé — génération avancée et entraînement Daily Escape V2.
 
-## 0. Priorité actuelle — Daily Escape V2 expérimental
+## État actuel — catalogue V2 séparé du quotidien
 
-- **Rapporté par l'utilisateur :** le gameplay V1 fonctionne sur iPhone, mais les
-  parcours générés sont trop similaires. La V2 vise les objets multifonctions,
-  les retours, les étages et les réactions en chaîne. La sélection d'objets proches
-  doit être améliorée ; ne pas assimiler l'ancienne validation à celle de la V2.
-- Branche dédiée `feat/daily-escape-v2`, issue de `feat/daily-escape-daily`.
-  PR #11 et #12 revérifiées ouvertes, en brouillon, non fusionnées avant le travail.
-  Aucune fusion ou modification d'infrastructure autorisée ni réalisée.
-- Accès : **Entraînement → Laboratoire V2**, `/escape-v2.html`. Le quotidien V1,
-  ses 76 niveaux, les quatre historiques et Daily Impossible sont préservés.
-  Plans V2 gardés pendant la session, sans sauvegarde intersession ni quotidien V2.
-- Implémenté : bois poussable, métal, pont, trampoline, inverseur, entrée de
-  téléporteur et sortie fixe ; plaques/portes, pics, lasers et tourelles déterministes.
-  Chutes de charges, supports perdus, destruction, retour et enchaînements.
-  Téléportation des caisses reportée ; une caisse poussée à la fois, sans train de blocs.
-- Ergonomie V2 isolée : terrain plus grand, entête compact, inventaire jusqu'à deux
-  rangées, sélection sur les silhouettes puis tolérance 6 px ; gestes conservés.
-  Retirer un support range ses dépendants invalides, une annulation restaure tout.
-- Dix références sélectionnées et **certifiées uniques**, tous les exemplaires
-  indispensables. 34 067 configurations ; environ 11,6 s de certification sur la
-  machine de développement (charge variable). Les inventaires réduits sont aussi
-  résolus indépendamment dans les tests. Les niveaux 4 et 9 utilisent une caisse
-  poussée, un outil qui retombe et un retour. Le niveau 10 combine cinq objets.
-- Solveur et animation utilisent le même noyau V2 à 60 Hz. Recherche interrompue =
-  `incomplete`. Boucles/parcours dépassant 30 s = échec selon la règle du jeu.
-  Aucun solveur, témoin ou audit dans les ressources publiées.
-- Commandes : `npm run escape:v2:certify` pour les références ;
-  `npm run escape:v2:explore` pour la recherche reproductible par familles.
-  Le générateur V2 est un outil de recherche, pas une promesse de catalogue massif
-  ou de qualité automatique. Les choix humains et la recertification restent requis.
-- Vérifications de développement : types/build et 147 tests unitaires réussis ;
-  résultats finaux Chromium/WebKit, SHA, PR et publication à lire dans la livraison.
-  La procédure de publication impose une nouvelle validation dans l'archive du commit.
-- **Prochaine action :** tester les dix références sur iPhone, notamment la sélection
-  pont/bloc/outil, la compréhension des charges qui tombent, la cadence des tirs,
-  la difficulté et la variété. Ne pas remplacer le quotidien V1 avant ces retours.
-- Documentation : [règles V2](daily-escape-v2.md), [bilan V2](daily-escape-v2-report.md),
-  ADR-024/025. Les pistes exclues (rampes, miroirs, propulseurs, bascules, ascenseurs,
-  plateformes mobiles, protection, 3D, social/comptes/monétisation) restent reportées.
+- **Retour utilisateur sur iPhone** : affichage V2 nettement meilleur ; niveau 4
+  « Rien n'est figé » particulièrement réussi. Les supports temporaires, la chute
+  du trampoline et le retour sont une référence de conception. Les anciennes
+  associations laser/métal et les entrées de téléporteur évidentes sont critiquées.
+  Priorité : diversité et réactions en chaîne, avant une refonte artistique.
+- PR #11, #12 et #13 revérifiées ouvertes, en brouillon et non fusionnées.
+  Branche de cette mission : `feat/daily-escape-v2-generation`, issue de la tête
+  de #13 `2e7f2f259312f51dc603ef813b0819437e52e436`, base `feat/daily-escape-v2`.
+  Aucune fusion, modification de service ou d'infrastructure.
+- `/escape-v2.html` propose le nouveau catalogue et les **dix références historiques**
+  séparément. Filtres de difficulté, navigation libre, identifiants stables, préparation,
+  annulations, essais, actions et réussite conservés localement. `?level=0..9`
+  reste l'accès aux références. Quotidien V1/76 niveaux, quatre historiques V1 et
+  Daily Impossible préservés ; aucune bascule quotidienne V2.
+- Circularité optionnelle `wrapX` : personnage et caisses traversent horizontalement,
+  sans changement de hauteur/direction/état de mouvement. Collisions/appuis périodiques,
+  charges laissées derrière, pas d'objets à cheval pendant la préparation. Lasers et
+  projectiles s'arrêtent aux bords. Répétitions exactes détectées ; limite 1 800 pas
+  conservée. Règles non circulaires et solutions historiques inchangées.
+- Catalogue avancé : **21 niveaux**, **2 faciles / 17 intermédiaires / 2 difficiles**,
+  sept familles retenues. Sur 5 726 candidats, 94 ont une solution unique et tout le
+  stock indispensable avant sélection qualitative. **617 738 configurations**, environ
+  **12 min 05 s** pour le lot sur la machine de développement, sous charge variable.
+  Chaque inventaire réduit est aussi certifié séparément. Aucun incomplet accepté.
+- Sélection : départ non exposé aux dangers, placements propres multiples, au moins
+  deux alternatives complètes perdantes parcourant une part significative du trajet,
+  empreintes causales distinctes entre retenus et par rapport aux références,
+  circularité effectivement utilisée. Les alternatives servent à la qualité, jamais
+  à limiter le domaine de certification. Les preuves restent hors du navigateur.
+- **Limite majeure** : objectif de 100 non atteint. Peu de nouvelles chaînes profondes ;
+  motifs à doubles étages et grands inventaires sous-représentés. La difficulté et la
+  qualité sont estimées, pas validées humainement. Les dix anciens niveaux sont
+  conservés, même ceux qui ne satisfont pas les nouveaux critères de danger/déduction.
+- Commandes : `npm run escape:v2:generate` pour le nouveau catalogue ;
+  `escape:v2:certify` pour les dix références ; `escape:v2:explore` pour la recherche
+  antérieure. Le guide précise graine, budgets, filtres et limites.
+- Vérification : tests de circularité, sauvegarde, sélection qualitative, recertification
+  du catalogue et inventaires réduits ; gestes et victoires historiques/nouveaux niveaux
+  sous Chromium/WebKit. Le bilan final de livraison/PR fournit les nombres exécutés et
+  le SHA exact publié après contrôles isolés. Ne pas assimiler WebKit Linux à Safari iOS.
+- Prévisualisation autorisée : `https://openclaw-ubuntu2.tail9183ca.ts.net:8443/escape-v2.html`.
+  Avant cette publication, révision `2e7f2f259312f51dc603ef813b0819437e52e436` ;
+  `release.json` identifie la version réellement servie. Publication statique privée
+  seulement, avec ancienne version conservée et retour arrière en cas d'échec.
+- **Prochaine action** : tester les dix niveaux proposés dans le bilan sur iPhone,
+  relever choix jugés évidents, répétitions et difficulté ressentie ; améliorer les
+  constructions causales avant d'élargir le catalogue ou de valider un quotidien V2.
+  La prochaine grande étape artistique reste reportée jusqu'à validation gameplay.
+- Documentation : [guide avancé](daily-escape-v2-generation.md),
+  [bilan mesuré et sélection iPhone](daily-escape-v2-production-report.md),
+  [règles historiques](daily-escape-v2.md), ADR-026/027, vision actualisée.
 
 ## État V1 conservé — Daily Escape quotidien
 

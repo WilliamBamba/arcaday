@@ -1,5 +1,10 @@
 # Daily Escape V2 — laboratoire jouable
 
+> Le catalogue avancé, la circularité et la sauvegarde sont documentés dans
+> [le guide de génération V2](daily-escape-v2-generation.md). Le périmètre et
+> les limitations de session ci-dessous décrivent les dix références initiales.
+> Les règles physiques non circulaires sont conservées.
+
 ## Périmètre et accès
 
 `/escape-v2.html`, accessible depuis **Entraînement → Laboratoire V2**. Dix niveaux
