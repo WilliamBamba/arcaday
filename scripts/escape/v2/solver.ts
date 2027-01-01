@@ -1,9 +1,9 @@
 import { kinds, block, box, overlaps, type Item, type Level } from '../../../src/escape/v2/model';
 import { legal } from '../../../src/escape/v2/placement';
-import { outcome } from '../../../src/escape/v2/engine';
+import { outcome, type Frame } from '../../../src/escape/v2/engine';
 export const canonical=(items:Item[])=>kinds.map(k=>items.filter(i=>i.kind===k&&i.position).map(i=>`${i.position!.col},${i.position!.row}`).sort().join(';')).join('|');
 export function validLevel(l:Level){
-  return Number.isInteger(l.columns)&&l.columns>=4&&l.columns<=10&&Number.isInteger(l.rows)&&l.rows>=5&&l.rows<=13
+  return (l.wrapX===undefined||typeof l.wrapX==='boolean')&&Number.isInteger(l.columns)&&l.columns>=4&&l.columns<=10&&Number.isInteger(l.rows)&&l.rows>=5&&l.rows<=13
     &&l.items.length<=7&&new Set(l.items.map(i=>i.id)).size===l.items.length&&l.items.every(i=>kinds.includes(i.kind))
     &&l.platforms.length>0&&l.platforms.every(p=>[p.x,p.y,p.w,p.h].every(Number.isFinite)&&p.x>=0&&p.y>=1&&p.w>0&&p.h>0&&p.x+p.w<=l.columns&&p.y+p.h<=l.rows)
     &&l.platforms.every((p,i)=>!l.platforms.slice(i+1).some(q=>overlaps(p,q)))
@@ -25,7 +25,7 @@ export interface Audit {
   /** Exhaustive omission classes (remove one indistinguishable copy of each kind). */
   omissions:Partial<Record<Item['kind'],{tested:number;winning:number}>>;
 }
-export function solve(level:Level,budget=150000):Audit {
+export function solve(level:Level,budget=150000, observe?:(items:Item[],result:Frame)=>void):Audit {
   const start=performance.now();
   const result:Audit={status:'invalid',solutions:[],simulations:0,states:0,elapsedMs:0,allObjectsNecessary:false,omissions:{}};
   if(!validLevel(level))return result;
@@ -37,7 +37,8 @@ export function solve(level:Level,budget=150000):Audit {
     const key=canonical(items);if(seen.has(key))return;seen.add(key);result.states++;
     if(result.simulations>=budget){interrupted=true;return;}
     result.simulations++;
-    const won=outcome(level,items).status==='won';
+    const final=outcome(level,items);observe?.(items,final);
+    const won=final.status==='won';
     for(const kind of kinds)if(items.some(i=>i.kind===kind&&!i.position)){const o=result.omissions[kind]!;o.tested++;if(won)o.winning++;}
     if(won)result.solutions.push(items.map(i=>({...i,position:i.position?{...i.position}:null})));
     // All supports are assembled before non-supporting objects. Any legal stable

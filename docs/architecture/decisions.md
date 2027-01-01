@@ -280,6 +280,16 @@ Registre initial établi le **8 novembre 2026** à partir d’[AGENTS.md](../../
 - **Affichage** : marques ↔ aux bords, silhouettes dupliquées et découpées à la jonction pendant la simulation. Aucune commande nouvelle ni placement suggéré.
 - **Conséquences** : aucun changement de la simulation des cartes non circulaires ; recertification des dix références historiques et tests de jonction obligatoires.
 
+## ADR-027 — Présélection qualitative, catalogue V2 séparé et progression locale
+
+- **Statut** : implémentée pour un catalogue expérimental ; calibration humaine requise, aucune bascule quotidienne.
+- **Contexte** : les dix preuves d'unicité ne garantissent pas la diversité ; l'utilisateur valide les supports mobiles mais relève des lasers et téléporteurs trop évidents.
+- **Décision** : génération hors navigateur par motifs constructifs et profils déterministes, certification exhaustive suivie de filtres qualitatifs. Rejeter départs exposés, alternatives insuffisantes, téléportation immédiatement déductible, circularité inutilisée et empreintes causales déjà retenues/historiques. Les seuils et limites sont explicités dans le guide de génération.
+- **Preuves** : sous-inventaires inclus, puis résolution indépendante des retraits d'un exemplaire par type. Toute recherche incomplète exclut le candidat. Les alternatives échantillonnées n'interviennent jamais dans la preuve d'unicité. Audits et solutions privés, projection publique explicite.
+- **Produit** : nouveau catalogue et dix références accessibles séparément ; filtres et progression locale validée, annulations bornées à 50. Identifiants stables, résultat et préparation conservés ; stockage indépendant du quotidien V1. Aucun backend.
+- **Compromis** : livrer moins de 100 si les constructions et les filtres ne donnent pas assez de diversité. Les indicateurs mesurent des propriétés de parcours, pas le plaisir. Conserver les anciens lasers/téléporteurs dans les références de comparaison sans les compter comme nouveaux niveaux conformes.
+- **Suite** : vérifier les familles retenues sur iPhone, améliorer les chaînes constructives avant toute utilisation quotidienne V2 ; ne pas modifier le calendrier V1.
+
 ## Orientations et choix encore à confirmer
 
 - Architecture au-delà du prototype statique, hébergement public et distribution iOS/Android.
