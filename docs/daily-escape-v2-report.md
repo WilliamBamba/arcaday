@@ -59,3 +59,12 @@ Le moteur permet une caisse poussée sur une plaque et les chutes/destructions q
 activent un mécanisme ; ces interactions sont testées séparément. Les dix références
 ne représentent pas encore toutes les chaînes possibles. Pas de générateur massif,
 de téléportation des caisses, ni de migration du quotidien à cette étape.
+
+## Étape suivante
+
+Les dix références ci-dessus sont conservées. Le retour iPhone valide notamment
+le niveau 4 et l'amélioration de l'affichage, mais relève des placements trop
+évidents avec certains lasers et téléporteurs. Elles servent désormais de
+comparaison avec le [catalogue avancé et ses filtres](daily-escape-v2-generation.md).
+Ne pas additionner les anciens niveaux au nouveau catalogue pour atteindre un
+objectif de quantité.

@@ -1,0 +1,1688 @@
+[
+  {
+    "level": {
+      "id": "v2-20270101-c155",
+      "name": "Atelier 001",
+      "theme": "Appuis combinés",
+      "columns": 7,
+      "rows": 9,
+      "platforms": [
+        {
+          "x": 0,
+          "y": 7,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 1,
+          "y": 8,
+          "w": 6,
+          "h": 1
+        }
+      ],
+      "start": {
+        "x": 2.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 0.5,
+        "y": 7
+      },
+      "direction": 1,
+      "items": [
+        {
+          "kind": "crate",
+          "id": "crate-0",
+          "position": null
+        },
+        {
+          "kind": "spring",
+          "id": "spring-1",
+          "position": null
+        },
+        {
+          "kind": "turn",
+          "id": "turn-2",
+          "position": null
+        }
+      ],
+      "switches": [],
+      "doors": [],
+      "spikes": [],
+      "lasers": [],
+      "turrets": [],
+      "wrapX": false
+    },
+    "difficulty": "Intermédiaire",
+    "family": "Appuis combinés"
+  },
+  {
+    "level": {
+      "id": "v2-20270101-c368",
+      "name": "Atelier 002",
+      "theme": "Appuis et portes",
+      "columns": 8,
+      "rows": 9,
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 8,
+          "h": 1
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "w": 1,
+          "h": 0.35
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 0.5,
+        "y": 6
+      },
+      "direction": 1,
+      "items": [
+        {
+          "kind": "metal",
+          "id": "metal-0",
+          "position": null
+        },
+        {
+          "kind": "spring",
+          "id": "spring-1",
+          "position": null
+        },
+        {
+          "kind": "turn",
+          "id": "turn-2",
+          "position": null
+        }
+      ],
+      "switches": [
+        {
+          "id": "A",
+          "x": 6.5,
+          "y": 8
+        }
+      ],
+      "doors": [
+        {
+          "x": 0.8,
+          "y": 4,
+          "w": 0.2,
+          "h": 2,
+          "switchId": "A"
+        }
+      ],
+      "spikes": [],
+      "lasers": [],
+      "turrets": [],
+      "wrapX": false
+    },
+    "difficulty": "Intermédiaire",
+    "family": "Appuis et portes"
+  },
+  {
+    "level": {
+      "id": "v2-20270101-c630",
+      "name": "Atelier 003",
+      "theme": "Franchissements",
+      "columns": 7,
+      "rows": 9,
+      "platforms": [
+        {
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 3
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 8
+      },
+      "flag": {
+        "x": 6.5,
+        "y": 6
+      },
+      "direction": 1,
+      "items": [
+        {
+          "kind": "bridge",
+          "id": "bridge-0",
+          "position": null
+        },
+        {
+          "kind": "spring",
+          "id": "spring-1",
+          "position": null
+        }
+      ],
+      "switches": [],
+      "doors": [],
+      "spikes": [],
+      "lasers": [],
+      "turrets": [],
+      "wrapX": false
+    },
+    "difficulty": "Facile",
+    "family": "Franchissements"
+  },
+  {
+    "level": {
+      "id": "v2-20270101-136",
+      "name": "Atelier 004",
+      "theme": "Téléportation",
+      "columns": 7,
+      "rows": 8,
+      "platforms": [
+        {
+          "x": 0,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "start": {
+        "x": 1.5,
+        "y": 4
+      },
+      "flag": {
+        "x": 2.5,
+        "y": 6
+      },
+      "direction": 1,
+      "items": [
+        {
+          "kind": "portal",
+          "id": "portal-0",
+          "position": null
+        },
+        {
+          "kind": "spring",
+          "id": "spring-1",
+          "position": null
+        },
+        {
+          "kind": "turn",
+          "id": "turn-2",
+          "position": null
+        }
+      ],
+      "switches": [],
+      "doors": [],
+      "spikes": [],
+      "lasers": [],
+      "turrets": [],
+      "wrapX": false,
+      "exit": {
+        "x": 4.5,
+        "y": 7
+      }
+    },
+    "difficulty": "Intermédiaire",
+    "family": "Téléportation"
+  },
+  {
+    "level": {
+      "id": "v2-20270101-854",
+      "name": "Atelier 005",
+      "theme": "Mécanismes",
+      "columns": 6,
+      "rows": 8,
+      "platforms": [
+        {
+          "x": 0,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        }
+      ],
+      "start": {
+        "x": 4.5,
+        "y": 5
+      },
+      "flag": {
+        "x": 3.5,
+        "y": 4
+      },
+      "direction": 1,
+      "items": [
+        {
+          "kind": "metal",
+          "id": "metal-0",
+          "position": null
+        },
+        {
+          "kind": "spring",
+          "id": "spring-1",
+          "position": null
+        }
+      ],
+      "switches": [
+        {
+          "id": "A",
+          "x": 1.5,
+          "y": 7
+        }
+      ],
+      "doors": [
+        {
+          "x": 3.8,
+          "y": 2,
+          "w": 0.2,
+          "h": 2,
+          "switchId": "A"
+        }
+      ],
+      "spikes": [],
+      "lasers": [
+        {
+          "x": 2.05,
+          "y": 4.5,
+          "direction": 1
+        }
+      ],
+      "turrets": [],
+      "wrapX": true
+    },
+    "difficulty": "Intermédiaire",
+    "family": "Mécanismes"
+  },
+  {
+    "level": {
+      "id": "v2-20270101-2635",
+      "name": "Atelier 006",
+      "theme": "Appuis combinés",
+      "columns": 5,
+      "rows": 8,
+      "platforms": [
+        {
+          "x": 0,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 4
+      },
+      "flag": {
+        "x": 1.5,
+        "y": 5
+      },
+      "direction": 1,
+      "items": [
+        {
+          "kind": "crate",
+          "id": "crate-0",
+          "position": null
+        },
+        {
+          "kind": "spring",
+          "id": "spring-1",
+          "position": null
+        },
+        {
+          "kind": "turn",
+          "id": "turn-2",
+          "position": null
+        }
+      ],
+      "switches": [],
+      "doors": [],
+      "spikes": [],
+      "lasers": [],
+      "turrets": [],
+      "wrapX": false
+    },
+    "difficulty": "Intermédiaire",
+    "family": "Appuis combinés"
+  },
+  {
+    "level": {
+      "id": "v2-20270101-2718",
+      "name": "Atelier 007",
+      "theme": "Retours",
+      "columns": 7,
+      "rows": 8,
+      "platforms": [
+        {
+          "x": 0,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        }
+      ],
+      "start": {
+        "x": 1.5,
+        "y": 5
+      },
+      "flag": {
+        "x": 4.5,
+        "y": 6
+      },
+      "direction": 1,
+      "items": [
+        {
+          "kind": "spring",
+          "id": "spring-0",
+          "position": null
+        },
+        {
+          "kind": "turn",
+          "id": "turn-1",
+          "position": null
+        }
+      ],
+      "switches": [],
+      "doors": [],
+      "spikes": [],
+      "lasers": [],
+      "turrets": [],
+      "wrapX": false
+    },
+    "difficulty": "Intermédiaire",
+    "family": "Retours"
+  },
+  {
+    "level": {
+      "id": "v2-20270101-3042",
+      "name": "Atelier 008",
+      "theme": "Retours",
+      "columns": 8,
+      "rows": 8,
+      "platforms": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        }
+      ],
+      "start": {
+        "x": 3.5,
+        "y": 7
+      },
+      "flag": {
+        "x": 2.5,
+        "y": 6
+      },
+      "direction": 1,
+      "items": [
+        {
+          "kind": "spring",
+          "id": "spring-0",
+          "position": null
+        },
+        {
+          "kind": "turn",
+          "id": "turn-1",
+          "position": null
+        }
+      ],
+      "switches": [],
+      "doors": [],
+      "spikes": [],
+      "lasers": [],
+      "turrets": [],
+      "wrapX": false
+    },
+    "difficulty": "Intermédiaire",
+    "family": "Retours"
+  },
+  {
+    "level": {
+      "id": "v2-20270101-3271",
+      "name": "Atelier 009",
+      "theme": "Appuis combinés",
+      "columns": 6,
+      "rows": 8,
+      "platforms": [
+        {
+          "x": 0,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        }
+      ],
+      "start": {
+        "x": 2.5,
+        "y": 4
+      },
+      "flag": {
+        "x": 5.5,
+        "y": 4
+      },
+      "direction": -1,
+      "items": [
+        {
+          "kind": "crate",
+          "id": "crate-0",
+          "position": null
+        },
+        {
+          "kind": "spring",
+          "id": "spring-1",
+          "position": null
+        },
+        {
+          "kind": "turn",
+          "id": "turn-2",
+          "position": null
+        }
+      ],
+      "switches": [],
+      "doors": [],
+      "spikes": [],
+      "lasers": [],
+      "turrets": [],
+      "wrapX": true
+    },
+    "difficulty": "Intermédiaire",
+    "family": "Appuis combinés"
+  },
+  {
+    "level": {
+      "id": "v2-20270101-3316",
+      "name": "Atelier 010",
+      "theme": "Téléportation",
+      "columns": 8,
+      "rows": 8,
+      "platforms": [
+        {
+          "x": 0,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        }
+      ],
+      "start": {
+        "x": 7.5,
+        "y": 4
+      },
+      "flag": {
+        "x": 3.5,
+        "y": 6
+      },
+      "direction": 1,
+      "items": [
+        {
+          "kind": "portal",
+          "id": "portal-0",
+          "position": null
+        },
+        {
+          "kind": "spring",
+          "id": "spring-1",
+          "position": null
+        },
+        {
+          "kind": "turn",
+          "id": "turn-2",
+          "position": null
+        }
+      ],
+      "switches": [],
+      "doors": [],
+      "spikes": [],
+      "lasers": [],
+      "turrets": [],
+      "wrapX": true,
+      "exit": {
+        "x": 2.5,
+        "y": 4
+      }
+    },
+    "difficulty": "Intermédiaire",
+    "family": "Téléportation"
+  },
+  {
+    "level": {
+      "id": "v2-20270101-3423",
+      "name": "Atelier 011",
+      "theme": "Franchissements",
+      "columns": 7,
+      "rows": 8,
+      "platforms": [
+        {
+          "x": 0,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 6
+      },
+      "flag": {
+        "x": 6.5,
+        "y": 5
+      },
+      "direction": 1,
+      "items": [
+        {
+          "kind": "bridge",
+          "id": "bridge-0",
+          "position": null
+        },
+        {
+          "kind": "spring",
+          "id": "spring-1",
+          "position": null
+        }
+      ],
+      "switches": [],
+      "doors": [],
+      "spikes": [],
+      "lasers": [
+        {
+          "x": 3.05,
+          "y": 5.5,
+          "direction": 1
+        }
+      ],
+      "turrets": [],
+      "wrapX": false
+    },
+    "difficulty": "Facile",
+    "family": "Franchissements"
+  },
+  {
+    "level": {
+      "id": "v2-20270101-3438",
+      "name": "Atelier 012",
+      "theme": "Retours",
+      "columns": 7,
+      "rows": 8,
+      "platforms": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        }
+      ],
+      "start": {
+        "x": 3.5,
+        "y": 4
+      },
+      "flag": {
+        "x": 4.5,
+        "y": 4
+      },
+      "direction": -1,
+      "items": [
+        {
+          "kind": "spring",
+          "id": "spring-0",
+          "position": null
+        },
+        {
+          "kind": "turn",
+          "id": "turn-1",
+          "position": null
+        }
+      ],
+      "switches": [],
+      "doors": [],
+      "spikes": [],
+      "lasers": [],
+      "turrets": [],
+      "wrapX": true
+    },
+    "difficulty": "Difficile",
+    "family": "Retours"
+  },
+  {
+    "level": {
+      "id": "v2-20270101-4373",
+      "name": "Atelier 013",
+      "theme": "Chaînes",
+      "columns": 8,
+      "rows": 8,
+      "platforms": [
+        {
+          "x": 0,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "start": {
+        "x": 3.5,
+        "y": 7
+      },
+      "flag": {
+        "x": 1.5,
+        "y": 5
+      },
+      "direction": 1,
+      "items": [
+        {
+          "kind": "crate",
+          "id": "crate-0",
+          "position": null
+        },
+        {
+          "kind": "spring",
+          "id": "spring-1",
+          "position": null
+        },
+        {
+          "kind": "turn",
+          "id": "turn-2",
+          "position": null
+        }
+      ],
+      "switches": [
+        {
+          "id": "A",
+          "x": 1.5,
+          "y": 5
+        }
+      ],
+      "doors": [
+        {
+          "x": 0.8,
+          "y": 3,
+          "w": 0.2,
+          "h": 2,
+          "switchId": "A"
+        }
+      ],
+      "spikes": [],
+      "lasers": [],
+      "turrets": [],
+      "wrapX": false
+    },
+    "difficulty": "Difficile",
+    "family": "Chaînes"
+  },
+  {
+    "level": {
+      "id": "v2-20270101-4607",
+      "name": "Atelier 014",
+      "theme": "Chaînes",
+      "columns": 6,
+      "rows": 8,
+      "platforms": [
+        {
+          "x": 0,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        }
+      ],
+      "start": {
+        "x": 3.5,
+        "y": 4
+      },
+      "flag": {
+        "x": 4.5,
+        "y": 4
+      },
+      "direction": -1,
+      "items": [
+        {
+          "kind": "crate",
+          "id": "crate-0",
+          "position": null
+        },
+        {
+          "kind": "spring",
+          "id": "spring-1",
+          "position": null
+        },
+        {
+          "kind": "turn",
+          "id": "turn-2",
+          "position": null
+        }
+      ],
+      "switches": [
+        {
+          "id": "A",
+          "x": 2.5,
+          "y": 6
+        }
+      ],
+      "doors": [
+        {
+          "x": 3.8,
+          "y": 2,
+          "w": 0.2,
+          "h": 2,
+          "switchId": "A"
+        }
+      ],
+      "spikes": [],
+      "lasers": [],
+      "turrets": [],
+      "wrapX": false
+    },
+    "difficulty": "Intermédiaire",
+    "family": "Chaînes"
+  },
+  {
+    "level": {
+      "id": "v2-20270101-4682",
+      "name": "Atelier 015",
+      "theme": "Mécanismes",
+      "columns": 6,
+      "rows": 8,
+      "platforms": [
+        {
+          "x": 0,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "start": {
+        "x": 4.5,
+        "y": 4
+      },
+      "flag": {
+        "x": 2.5,
+        "y": 5
+      },
+      "direction": 1,
+      "items": [
+        {
+          "kind": "metal",
+          "id": "metal-0",
+          "position": null
+        },
+        {
+          "kind": "spring",
+          "id": "spring-1",
+          "position": null
+        }
+      ],
+      "switches": [
+        {
+          "id": "A",
+          "x": 1.5,
+          "y": 6
+        }
+      ],
+      "doors": [
+        {
+          "x": 3.8,
+          "y": 5,
+          "w": 0.2,
+          "h": 2,
+          "switchId": "A"
+        }
+      ],
+      "spikes": [],
+      "lasers": [],
+      "turrets": [],
+      "wrapX": true
+    },
+    "difficulty": "Intermédiaire",
+    "family": "Mécanismes"
+  },
+  {
+    "level": {
+      "id": "v2-20270101-4707",
+      "name": "Atelier 016",
+      "theme": "Franchissements",
+      "columns": 8,
+      "rows": 8,
+      "platforms": [
+        {
+          "x": 0,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        }
+      ],
+      "start": {
+        "x": 4.5,
+        "y": 4
+      },
+      "flag": {
+        "x": 0.5,
+        "y": 4
+      },
+      "direction": 1,
+      "items": [
+        {
+          "kind": "bridge",
+          "id": "bridge-0",
+          "position": null
+        },
+        {
+          "kind": "spring",
+          "id": "spring-1",
+          "position": null
+        }
+      ],
+      "switches": [],
+      "doors": [],
+      "spikes": [],
+      "lasers": [],
+      "turrets": [],
+      "wrapX": true
+    },
+    "difficulty": "Intermédiaire",
+    "family": "Franchissements"
+  },
+  {
+    "level": {
+      "id": "v2-20270101-4771",
+      "name": "Atelier 017",
+      "theme": "Appuis combinés",
+      "columns": 8,
+      "rows": 8,
+      "platforms": [
+        {
+          "x": 0,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        }
+      ],
+      "start": {
+        "x": 1.5,
+        "y": 6
+      },
+      "flag": {
+        "x": 7.5,
+        "y": 5
+      },
+      "direction": -1,
+      "items": [
+        {
+          "kind": "crate",
+          "id": "crate-0",
+          "position": null
+        },
+        {
+          "kind": "spring",
+          "id": "spring-1",
+          "position": null
+        },
+        {
+          "kind": "turn",
+          "id": "turn-2",
+          "position": null
+        }
+      ],
+      "switches": [],
+      "doors": [],
+      "spikes": [],
+      "lasers": [],
+      "turrets": [],
+      "wrapX": true
+    },
+    "difficulty": "Intermédiaire",
+    "family": "Appuis combinés"
+  },
+  {
+    "level": {
+      "id": "v2-20270101-5193",
+      "name": "Atelier 018",
+      "theme": "Franchissements",
+      "columns": 5,
+      "rows": 8,
+      "platforms": [
+        {
+          "x": 0,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "start": {
+        "x": 1.5,
+        "y": 4
+      },
+      "flag": {
+        "x": 0.5,
+        "y": 5
+      },
+      "direction": 1,
+      "items": [
+        {
+          "kind": "bridge",
+          "id": "bridge-0",
+          "position": null
+        },
+        {
+          "kind": "spring",
+          "id": "spring-1",
+          "position": null
+        }
+      ],
+      "switches": [],
+      "doors": [],
+      "spikes": [],
+      "lasers": [],
+      "turrets": [],
+      "wrapX": true
+    },
+    "difficulty": "Intermédiaire",
+    "family": "Franchissements"
+  },
+  {
+    "level": {
+      "id": "v2-20270101-5606",
+      "name": "Atelier 019",
+      "theme": "Mécanismes",
+      "columns": 8,
+      "rows": 8,
+      "platforms": [
+        {
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "start": {
+        "x": 4.5,
+        "y": 4
+      },
+      "flag": {
+        "x": 5.5,
+        "y": 5
+      },
+      "direction": -1,
+      "items": [
+        {
+          "kind": "metal",
+          "id": "metal-0",
+          "position": null
+        },
+        {
+          "kind": "spring",
+          "id": "spring-1",
+          "position": null
+        }
+      ],
+      "switches": [
+        {
+          "id": "A",
+          "x": 2.5,
+          "y": 6
+        }
+      ],
+      "doors": [
+        {
+          "x": 2.8,
+          "y": 4,
+          "w": 0.2,
+          "h": 2,
+          "switchId": "A"
+        }
+      ],
+      "spikes": [],
+      "lasers": [],
+      "turrets": [],
+      "wrapX": true
+    },
+    "difficulty": "Intermédiaire",
+    "family": "Mécanismes"
+  },
+  {
+    "level": {
+      "id": "v2-20270101-5889",
+      "name": "Atelier 020",
+      "theme": "Franchissements",
+      "columns": 7,
+      "rows": 8,
+      "platforms": [
+        {
+          "x": 0,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        }
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 5
+      },
+      "flag": {
+        "x": 1.5,
+        "y": 6
+      },
+      "direction": -1,
+      "items": [
+        {
+          "kind": "bridge",
+          "id": "bridge-0",
+          "position": null
+        },
+        {
+          "kind": "spring",
+          "id": "spring-1",
+          "position": null
+        }
+      ],
+      "switches": [],
+      "doors": [],
+      "spikes": [],
+      "lasers": [],
+      "turrets": [],
+      "wrapX": true
+    },
+    "difficulty": "Intermédiaire",
+    "family": "Franchissements"
+  },
+  {
+    "level": {
+      "id": "v2-20270101-5907",
+      "name": "Atelier 021",
+      "theme": "Franchissements",
+      "columns": 6,
+      "rows": 8,
+      "platforms": [
+        {
+          "x": 0,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "w": 1,
+          "h": 4
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "w": 1,
+          "h": 2
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "w": 1,
+          "h": 3
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "start": {
+        "x": 1.5,
+        "y": 4
+      },
+      "flag": {
+        "x": 0.5,
+        "y": 4
+      },
+      "direction": 1,
+      "items": [
+        {
+          "kind": "bridge",
+          "id": "bridge-0",
+          "position": null
+        },
+        {
+          "kind": "spring",
+          "id": "spring-1",
+          "position": null
+        }
+      ],
+      "switches": [],
+      "doors": [],
+      "spikes": [
+        {
+          "x": 2.2,
+          "y": 5.85,
+          "w": 0.6,
+          "h": 0.15
+        }
+      ],
+      "lasers": [],
+      "turrets": [],
+      "wrapX": true
+    },
+    "difficulty": "Intermédiaire",
+    "family": "Franchissements"
+  }
+]

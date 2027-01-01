@@ -269,6 +269,27 @@ Registre initial établi le **8 novembre 2026** à partir d’[AGENTS.md](../../
   artificielle. Enrichir les familles après les retours sur iPhone, conserver les
   certificats et recalculer dès qu'une règle physique ou un terrain change.
 
+## ADR-026 — Connexion horizontale et collisions périodiques V2
+
+- **Statut** : implémentée, réservée aux niveaux `wrapX: true` ; anciennes cartes inchangées.
+- **Contexte** : retour iPhone favorable aux chaînes du niveau 4 ; demande de parcours circulaires sans physique complexe.
+- **Décision** : boucler l'abscisse uniquement, conserver hauteur, direction, vitesse et état de saut/chute. Les solides, appuis et volumes de contact ont des images périodiques aux deux bords ; pas de remise sur le sol ni de mur invisible à la jonction.
+- **Caisses** : la poussée peut faire traverser une caisse ; collision et gravité continuent de part et d'autre. Une charge n'est toujours pas transportée horizontalement. Pendant la préparation, tous les objets sont entiers dans le terrain ; pas de pont à cheval sur le bord.
+- **Dangers** : lasers et projectiles s'arrêtent aux limites. Leurs contacts avec les corps déjà à cheval sur la jonction restent évalués des deux côtés. Pics, portes et terrain conservent leurs volumes. Pas de propagation circulaire infinie d'un rayon.
+- **Déterminisme** : abscisses bouclées arrondies à 10⁻⁹ case, règle partagée par jeu et solveur. Détection d'états exactement répétés comprenant objets, vitesses verticales, verrous, téléporteurs utilisés, tirs et phase des tourelles. Pas de détection approximative déclarée comme preuve. La limite existante de 1 800 pas reste une règle d'échec, même sans répétition démontrée.
+- **Affichage** : marques ↔ aux bords, silhouettes dupliquées et découpées à la jonction pendant la simulation. Aucune commande nouvelle ni placement suggéré.
+- **Conséquences** : aucun changement de la simulation des cartes non circulaires ; recertification des dix références historiques et tests de jonction obligatoires.
+
+## ADR-027 — Présélection qualitative, catalogue V2 séparé et progression locale
+
+- **Statut** : implémentée pour un catalogue expérimental ; calibration humaine requise, aucune bascule quotidienne.
+- **Contexte** : les dix preuves d'unicité ne garantissent pas la diversité ; l'utilisateur valide les supports mobiles mais relève des lasers et téléporteurs trop évidents.
+- **Décision** : génération hors navigateur par motifs constructifs et profils déterministes, certification exhaustive suivie de filtres qualitatifs. Rejeter départs exposés, alternatives insuffisantes, téléportation immédiatement déductible, circularité inutilisée et empreintes causales déjà retenues/historiques. Les seuils et limites sont explicités dans le guide de génération.
+- **Preuves** : sous-inventaires inclus, puis résolution indépendante des retraits d'un exemplaire par type. Toute recherche incomplète exclut le candidat. Les alternatives échantillonnées n'interviennent jamais dans la preuve d'unicité. Audits et solutions privés, projection publique explicite.
+- **Produit** : nouveau catalogue et dix références accessibles séparément ; filtres et progression locale validée, annulations bornées à 50. Identifiants stables, résultat et préparation conservés ; stockage indépendant du quotidien V1. Aucun backend.
+- **Compromis** : livrer moins de 100 si les constructions et les filtres ne donnent pas assez de diversité. Les indicateurs mesurent des propriétés de parcours, pas le plaisir. Conserver les anciens lasers/téléporteurs dans les références de comparaison sans les compter comme nouveaux niveaux conformes.
+- **Suite** : vérifier les familles retenues sur iPhone, améliorer les chaînes constructives avant toute utilisation quotidienne V2 ; ne pas modifier le calendrier V1.
+
 ## Orientations et choix encore à confirmer
 
 - Architecture au-delà du prototype statique, hébergement public et distribution iOS/Android.
